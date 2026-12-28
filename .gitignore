@@ -1,0 +1,19 @@
+# Cache Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Output uji cepat (smoke test)
+results_test/
+
+# Hasil kompilasi C opsional
+*.dll
+*.so
+*.o
+
+# Environment virtual & IDE (opsional)
+.venv/
+venv/
+.vscode/
+.DS_Store
+Thumbs.db
