@@ -9,12 +9,16 @@ Fitur:
   dengan pilihan mode: pure, taktis1, taktis2.
 - Menampilkan waktu keputusan AI (ms), jumlah simpul Minimax, penanda langkah
   terakhir, dan sorotan 4 petak pemenang.
+- Menyimpan otomatis riwayat setiap pertandingan ke results/play_history.csv
+  (satu folder dengan hasil turnamen & checkpoint).
 
 Jalankan:
   python play_game.py
 """
 
 from __future__ import annotations
+import csv
+from datetime import datetime
 import glob
 import os
 import time
@@ -36,6 +40,48 @@ from tictactoe_env import (
     encode_state,
     legal_mask,
 )
+
+HISTORY_CSV = os.path.join("results", "play_history.csv")
+
+
+def append_match_history(
+    opponent: str,
+    dqn_mode: str,
+    human_side: str,
+    result: str,
+    moves: int,
+    avg_ai_ms: float,
+    csv_path: str = HISTORY_CSV,
+) -> None:
+    """Simpan hasil pertandingan GUI ke satu file CSV di folder results/."""
+    os.makedirs(os.path.dirname(csv_path) or ".", exist_ok=True)
+    file_exists = os.path.exists(csv_path) and os.path.getsize(csv_path) > 0
+    with open(csv_path, "a", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(
+            f,
+            fieldnames=[
+                "timestamp",
+                "opponent",
+                "dqn_mode",
+                "human_side",
+                "result",
+                "moves",
+                "avg_ai_ms",
+            ],
+        )
+        if not file_exists:
+            writer.writeheader()
+        writer.writerow(
+            {
+                "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                "opponent": opponent,
+                "dqn_mode": dqn_mode,
+                "human_side": human_side,
+                "result": result,
+                "moves": moves,
+                "avg_ai_ms": round(avg_ai_ms, 3),
+            }
+        )
 
 
 def find_checkpoints() -> Dict[str, str]:
@@ -84,6 +130,7 @@ class TicTacToeGUI:
         self.winning_line: Optional[Tuple[int, int, int, int]] = None
         self.game_over = False
         self.ai_thinking = False
+        self.ai_times_ms: List[float] = []
         self.session_stats = {"win": 0, "draw": 0, "loss": 0}
 
         # Palet warna bersih
@@ -240,6 +287,17 @@ class TicTacToeGUI:
             fg=self.c_muted,
         ).pack(anchor="w")
 
+        self.saved_var = tk.StringVar(value="Riwayat: results/play_history.csv")
+        tk.Label(
+            panel,
+            textvariable=self.saved_var,
+            font=("Segoe UI", 8),
+            bg=self.c_panel,
+            fg="#0F766E",
+            wraplength=190,
+            justify="left",
+        ).pack(anchor="w", pady=(4, 0))
+
         self.models_count_var = tk.StringVar(value="")
         tk.Label(
             panel,
@@ -249,7 +307,7 @@ class TicTacToeGUI:
             fg=self.c_muted,
             wraplength=190,
             justify="left",
-        ).pack(anchor="w", pady=(10, 0))
+        ).pack(anchor="w", pady=(8, 0))
 
     def _refresh_models(self) -> None:
         self.checkpoints = find_checkpoints()
@@ -286,6 +344,7 @@ class TicTacToeGUI:
         self.winning_line = None
         self.game_over = False
         self.ai_thinking = False
+        self.ai_times_ms = []
         self.info_var.set("Waktu AI: -\nSimpul: -\nAncaman papan: -")
         self._draw_board()
         if self.env.current_player == self.human_side:
@@ -391,6 +450,7 @@ class TicTacToeGUI:
                 self.env.board, ai_player, q, mode=self.mode_var.get()
             )
         dt_ms = (time.perf_counter() - t0) * 1000.0
+        self.ai_times_ms.append(dt_ms)
 
         self.info_var.set(
             f"Waktu AI: {dt_ms:.2f} ms\nSimpul: {nodes_str}\nAncaman papan: {threat}"
@@ -399,7 +459,6 @@ class TicTacToeGUI:
         self._apply_move(action)
 
     def _apply_move(self, action: int) -> None:
-        mover = self.env.current_player
         _, _, done, winner = self.env.step(action)
         self.last_move = action
 
@@ -410,15 +469,36 @@ class TicTacToeGUI:
             self._draw_board()
             if winner == self.human_side:
                 self.session_stats["win"] += 1
+                result_label = "MENANG"
                 self.status_var.set("Kamu menang! 🎉")
             elif winner == 0:
                 self.session_stats["draw"] += 1
+                result_label = "SERI"
                 self.status_var.set("Hasil seri!")
             else:
                 self.session_stats["loss"] += 1
+                result_label = "KALAH"
                 self.status_var.set("AI menang!")
             st = self.session_stats
             self.score_var.set(f"Sesi: M {st['win']} | S {st['draw']} | K {st['loss']}")
+
+            # Simpan otomatis ke results/play_history.csv
+            opp_name = self.opp_var.get()
+            dqn_mode = self.mode_var.get() if opp_name.startswith("DQN: ") else "-"
+            human_sym = "X" if self.human_side == 1 else "O"
+            avg_ms = float(np.mean(self.ai_times_ms)) if self.ai_times_ms else 0.0
+            try:
+                append_match_history(
+                    opponent=opp_name,
+                    dqn_mode=dqn_mode,
+                    human_side=human_sym,
+                    result=result_label,
+                    moves=self.env.moves_played,
+                    avg_ai_ms=avg_ms,
+                )
+                self.saved_var.set(f"Tersimpan: {HISTORY_CSV}")
+            except Exception as exc:
+                self.saved_var.set(f"Gagal simpan CSV: {exc}")
         else:
             self._draw_board()
             if self.env.current_player == self.human_side:
