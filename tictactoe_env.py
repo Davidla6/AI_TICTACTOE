@@ -377,32 +377,17 @@ def is_open_three_threat(board: np.ndarray, opp: int, opp_wins: List[int]) -> bo
     """
     if len(opp_wins) < 2:
         return False
-    win_set = set(opp_wins)
+    # Jendela ancaman: 3 tanda lawan + 1 petak kosong (petak kemenangan)
+    threats = []
     for w in WINDOWS_54:
-        empty_in_w = [idx for idx in w if board[idx] == 0]
-        opp_in_w = sum(1 for idx in w if board[idx] == opp)
-        if len(empty_in_w) == 1 and opp_in_w == 3:
-            continue
-    # Cek apakah ada dua petak kemenangan yang selisih koordinatnya kolinear jarak <= 4
-    coords = [(idx // BOARD_SIZE, idx % BOARD_SIZE) for idx in opp_wins]
-    for i in range(len(coords)):
-        r1, c1 = coords[i]
-        for j in range(i + 1, len(coords)):
-            r2, c2 = coords[j]
-            dr = r2 - r1
-            dc = c2 - c1
-            if dr == 0 or dc == 0 or abs(dr) == abs(dc):
-                # Cek apakah di antara keduanya seluruh petak milik lawan
-                steps = max(abs(dr), abs(dc))
-                if steps <= 4:
-                    sr = 0 if dr == 0 else dr // abs(dr)
-                    sc = 0 if dc == 0 else dc // abs(dc)
-                    between_opp = all(
-                        board[(r1 + k * sr) * BOARD_SIZE + (c1 + k * sc)] == opp
-                        for k in range(1, steps)
-                    )
-                    if between_opp:
-                        return True
+        empty = [idx for idx in w if board[idx] == 0]
+        if len(empty) == 1 and all(board[idx] == opp for idx in w if idx != empty[0]):
+            threats.append((set(w), empty[0]))
+    # Pada papan 6x6, dua jendela berbagi >= 2 petak hanya jika segaris
+    for i, (w1, e1) in enumerate(threats):
+        for w2, e2 in threats[i + 1 :]:
+            if e1 != e2 and len(w1 & w2) >= 2:
+                return True
     return False
 
 

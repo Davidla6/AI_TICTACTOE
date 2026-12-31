@@ -32,6 +32,7 @@ from tictactoe_env import (
     encode_state,
     generate_openings,
     has_double_threat_reply,
+    immediate_winning_moves,
     legal_mask,
 )
 
@@ -48,6 +49,23 @@ def wilson_ci_95(score_sum: float, n: int) -> Tuple[float, float, float]:
     center = (p + (z * z) / (2.0 * n)) / denom
     half = (z * math.sqrt((p * (1.0 - p) + (z * z) / (4.0 * n)) / n)) / denom
     return p, max(0.0, center - half), min(1.0, center + half)
+
+
+def double_threat_avoidable(board: np.ndarray, agent: int) -> bool:
+    """
+    True jika agen punya langkah di `board` yang langsung menang, atau yang membuat
+    lawan tidak bisa menang langsung maupun membentuk ancaman ganda di giliran berikutnya.
+    """
+    if immediate_winning_moves(board, agent):
+        return True
+    b = board.copy()
+    for cand in np.flatnonzero(legal_mask(b)):
+        b[cand] = agent
+        safe = not immediate_winning_moves(b, -agent) and not has_double_threat_reply(b, -agent)
+        b[cand] = 0
+        if safe:
+            return True
+    return False
 
 
 def evaluate_pair(
@@ -84,13 +102,15 @@ def evaluate_pair(
             done = False
             winner = 0
             last_agent_threat: str | None = None
-            prev_board_before_agent: np.ndarray | None = None
+            # Papan pada giliran agen yang terakhir, dan satu giliran agen sebelumnya
+            last_board: np.ndarray | None = None
+            prev_board: np.ndarray | None = None
 
             while not done:
                 if env.current_player == agent_side:
                     board_before = env.board.copy()
                     threat_now = classify_threat_state(board_before, -agent_side)
-                    prev_board_before_agent = board_before
+                    prev_board, last_board = last_board, board_before
                     last_agent_threat = threat_now
 
                     t0 = time.perf_counter()
@@ -126,18 +146,8 @@ def evaluate_pair(
                     # klasifikasikan ulang sebagai A (gagal menutup ancaman yang muncul)
                     loss_a += 1
 
-                if last_agent_threat in ("B1", "B2") and prev_board_before_agent is not None:
-                    # Cek apakah satu giliran sebelumnya ada langkah yang tidak membuka double threat
-                    b_test = prev_board_before_agent.copy()
-                    can_avoid = False
-                    for cand in np.flatnonzero(legal_mask(b_test)):
-                        b_test[cand] = agent_side
-                        if not has_double_threat_reply(b_test, -agent_side):
-                            can_avoid = True
-                            b_test[cand] = 0
-                            break
-                        b_test[cand] = 0
-                    if can_avoid:
+                if last_agent_threat in ("B1", "B2") and prev_board is not None:
+                    if double_threat_avoidable(prev_board, agent_side):
                         b_avoidable += 1
 
     total = wins + draws + losses
