@@ -11,8 +11,12 @@ Disesuaikan persis dengan spesifikasi Progres 3 Proyek Akhir AI:
 """
 
 from __future__ import annotations
+import ctypes
+
 import numpy as np
 from typing import List, Optional, Tuple
+
+import c_backend
 
 BOARD_SIZE = 6
 WIN_K = 4
@@ -215,6 +219,8 @@ def evaluate_board(board: np.ndarray, player: int) -> int:
     E(s) = skor 54 jendela 4 petak (bobot 1, 10, 100 untuk 1, 2, 3 tanda)
            dikurangi skor lawan, ditambah bonus 4 petak tengah (+3 per tanda).
     """
+    if c_backend.lib is not None:
+        return c_backend.lib.evaluate_board_c(board, player)
     score = 0
     opp = -player
     b = board
@@ -329,6 +335,12 @@ class MinimaxAlphaBeta:
             return int(self.rng.choice(legal))
 
         b = board.copy()
+        if c_backend.lib is not None:
+            nodes = ctypes.c_longlong(0)
+            action = c_backend.lib.minimax_best_move(b, player, self.depth, ctypes.byref(nodes))
+            self.last_nodes = nodes.value
+            return action
+
         moves_played = int(np.count_nonzero(b))
         best_val = -10_000_000
         best_action = legal[0]
@@ -358,6 +370,10 @@ class MinimaxAlphaBeta:
 
 def immediate_winning_moves(board: np.ndarray, player: int) -> List[int]:
     """Semua petak kosong yang langsung memberi kemenangan 4-berurutan untuk player."""
+    if c_backend.lib is not None:
+        out = np.empty(NUM_ACTIONS, dtype=np.int32)
+        count = c_backend.lib.winning_moves_c(board, player, out)
+        return out[:count].tolist()
     wins: List[int] = []
     for a in CENTER_FIRST_ORDER:
         if board[a] != 0:
@@ -412,6 +428,8 @@ def classify_threat_state(board: np.ndarray, opp: int) -> Optional[str]:
 def has_double_threat_reply(board: np.ndarray, opp: int) -> bool:
     """True jika lawan dapat membentuk >=2 petak kemenangan hanya dengan 1 langkah."""
     b = board.copy()
+    if c_backend.lib is not None:
+        return bool(c_backend.lib.double_threat_reply_c(b, opp))
     for a in CENTER_FIRST_ORDER:
         if b[a] != 0:
             continue

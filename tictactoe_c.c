@@ -1,7 +1,7 @@
 /*
- * Implementasi C opsional untuk akselerasi Environment Tic-Tac-Toe 6x6 (k=4)
+ * Implementasi C (dipanggil lewat c_backend.py) untuk akselerasi Environment Tic-Tac-Toe 6x6 (k=4)
  * dan Minimax Alpha-Beta (urutan tengah dulu, 54 jendela 4 petak).
- * Kompilasi (Linux/macOS/MinGW Windows):
+ * Kompilasi: python c_backend.py, atau manual (Linux/macOS/MinGW Windows):
  *   gcc -O3 -shared -fPIC tictactoe_c.c -o libtictactoe.so
  */
 
@@ -15,6 +15,9 @@
 
 static int WINDOWS[NUM_WIN][4];
 static int CENTER_ORDER[CELLS];
+static int CELL_WINDOWS[CELLS][16]; /* indeks jendela yang memuat tiap petak */
+static int CELL_WINDOW_COUNT[CELLS];
+static long long node_count = 0;
 static int initialized = 0;
 
 static void init_tables(void) {
@@ -43,6 +46,12 @@ static void init_tables(void) {
         for (int c = 0; c <= N - 4; c++) {
             for (int i = 0; i < 4; i++) WINDOWS[w][i] = (r - i) * N + (c + i);
             w++;
+        }
+
+    for (int i = 0; i < NUM_WIN; i++)
+        for (int j = 0; j < 4; j++) {
+            int cell = WINDOWS[i][j];
+            CELL_WINDOWS[cell][CELL_WINDOW_COUNT[cell]++] = i;
         }
 
     /* Urutan tengah dulu */
@@ -78,6 +87,46 @@ int check_winner(const int8_t *board, int8_t player) {
     return 0;
 }
 
+/* Cek menang hanya pada jendela yang memuat langkah terakhir */
+static int wins_at(const int8_t *board, int action, int8_t player) {
+    for (int i = 0; i < CELL_WINDOW_COUNT[action]; i++) {
+        const int *w = WINDOWS[CELL_WINDOWS[action][i]];
+        if (board[w[0]] == player && board[w[1]] == player &&
+            board[w[2]] == player && board[w[3]] == player) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/* Isi `out` dengan petak kemenangan langsung (urutan tengah dulu), kembalikan jumlahnya */
+int winning_moves_c(int8_t *board, int8_t player, int32_t *out) {
+    init_tables();
+    int count = 0;
+    for (int i = 0; i < CELLS; i++) {
+        int a = CENTER_ORDER[i];
+        if (board[a] != 0) continue;
+        board[a] = player;
+        if (wins_at(board, a, player)) out[count++] = a;
+        board[a] = 0;
+    }
+    return count;
+}
+
+/* 1 jika `opp` dapat membentuk >= 2 petak kemenangan dengan satu langkah */
+int double_threat_reply_c(int8_t *board, int8_t opp) {
+    init_tables();
+    int32_t moves[CELLS];
+    for (int a = 0; a < CELLS; a++) {
+        if (board[a] != 0) continue;
+        board[a] = opp;
+        int count = winning_moves_c(board, opp, moves);
+        board[a] = 0;
+        if (count >= 2) return 1;
+    }
+    return 0;
+}
+
 int evaluate_board_c(const int8_t *board, int8_t player) {
     init_tables();
     int score = 0;
@@ -109,6 +158,7 @@ int evaluate_board_c(const int8_t *board, int8_t player) {
 
 static int alphabeta(int8_t *board, int depth, int max_depth, int alpha, int beta,
                      int maximizing, int8_t root_player, int moves_played) {
+    node_count++;
     if (depth == 0 || moves_played >= CELLS) {
         return evaluate_board_c(board, root_player);
     }
@@ -120,7 +170,7 @@ static int alphabeta(int8_t *board, int depth, int max_depth, int alpha, int bet
         if (board[a] != 0) continue;
         board[a] = turn;
         int val;
-        if (check_winner(board, turn)) {
+        if (wins_at(board, a, turn)) {
             int d_used = max_depth - depth + 1;
             val = maximizing ? (TERMINAL_VAL - d_used) : -(TERMINAL_VAL - d_used);
         } else {
@@ -141,8 +191,9 @@ static int alphabeta(int8_t *board, int depth, int max_depth, int alpha, int bet
     return best;
 }
 
-int minimax_best_move(int8_t *board, int8_t player, int depth) {
+int minimax_best_move(int8_t *board, int8_t player, int depth, long long *nodes) {
     init_tables();
+    node_count = 0;
     int moves_played = 0;
     for (int i = 0; i < CELLS; i++)
         if (board[i] != 0) moves_played++;
@@ -157,7 +208,7 @@ int minimax_best_move(int8_t *board, int8_t player, int depth) {
         if (board[a] != 0) continue;
         board[a] = player;
         int val;
-        if (check_winner(board, player)) {
+        if (wins_at(board, a, player)) {
             val = TERMINAL_VAL - 1;
         } else {
             val = alphabeta(board, depth - 1, depth, alpha, beta,
@@ -170,5 +221,6 @@ int minimax_best_move(int8_t *board, int8_t player, int depth) {
         }
         if (best_val > alpha) alpha = best_val;
     }
+    if (nodes) *nodes = node_count;
     return best_move;
 }

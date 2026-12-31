@@ -31,6 +31,7 @@ from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 
+from c_backend import backend_name
 from dqn_numpy import ConvDQNNumPy, ReplayBuffer, compute_dqn_targets
 from tictactoe_env import (
     MinimaxAlphaBeta,
@@ -412,6 +413,7 @@ def main() -> None:
     parser.add_argument("--out-dir", type=str, default="results/checkpoints")
     parser.add_argument("--quick", action="store_true", help="Mode smoke-test cepat")
     args = parser.parse_args()
+    print(f"Backend Minimax/taktis: {backend_name()}")
 
     eval_every = max(50, args.episodes // 3) if args.quick else args.eval_every
     pool_games = 10 if args.quick else 50

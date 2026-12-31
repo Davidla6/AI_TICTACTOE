@@ -23,6 +23,7 @@ from typing import Dict, List, Tuple
 
 import numpy as np
 
+from c_backend import backend_name
 from dqn_numpy import ConvDQNNumPy
 from tictactoe_env import (
     MinimaxAlphaBeta,
@@ -180,6 +181,7 @@ def main() -> None:
     parser.add_argument("--openings", type=int, default=100)
     parser.add_argument("--out-csv", type=str, default="results/tournament_summary.csv")
     args = parser.parse_args()
+    print(f"Backend Minimax/taktis: {backend_name()}")
 
     openings = generate_openings(args.openings, seed=1234)
     rows: List[dict] = []
