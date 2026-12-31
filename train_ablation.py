@@ -14,6 +14,11 @@ Skrip pelatihan dan eksperimen ablasi T4 (menjawab revisi dosen Progres 3):
                    + oversampling transisi blokir Kelas A ke replay buffer.
    Catatan: Reward shaping dilabeli terpisah agar perbandingan DQN murni (sparse reward)
    tetap transparan dan adil.
+3. Kurikulum ancaman (Kelas A) di atas konfigurasi L3 = T4-mm30:
+   - T5 (p=0.25), T6 (p=0.50): dengan peluang p, episode dimulai dari posisi sintetis
+     di mana lawan punya tepat satu petak menang, dan lawan pada episode itu selalu
+     menyelesaikan kemenangan jika bisa. Reward tetap +1/-1/0 dan agen tetap DQN
+     murni saat bermain.
 
 Contoh penggunaan:
   python train_ablation.py --regimes T3 T3+sym T3+ddqn T3+mm30 T4 T4_fixA --episodes 15000 --seeds 0 1 2
@@ -43,6 +48,7 @@ from tictactoe_env import (
     generate_openings,
     immediate_winning_moves,
     legal_mask,
+    synthetic_threat_board,
 )
 
 
@@ -61,6 +67,8 @@ class RegimeConfig:
     class_a_penalty: float = 0.0
     class_a_oversample: int = 1
     win_immediate_bonus: float = 0.0
+    # Kurikulum ancaman: peluang episode dimulai dari posisi sintetis
+    threat_prob: float = 0.0
 
 
 REGIMES: Dict[str, RegimeConfig] = {
@@ -77,6 +85,9 @@ REGIMES: Dict[str, RegimeConfig] = {
     "T4-sym": RegimeConfig("T4-sym", 0.40, 0.30, 0.00, 0.30, 0.00, False, True, True),
     "T4-ddqn": RegimeConfig("T4-ddqn", 0.40, 0.30, 0.00, 0.30, 0.00, True, False, True),
     "T4-mm30": RegimeConfig("T4-mm30", 0.40, 0.30, 0.20, 0.10, 0.10, True, True, True),
+    # Kurikulum ancaman di atas L3 (T4-mm30)
+    "T5": RegimeConfig("T5", 0.40, 0.30, 0.20, 0.10, 0.10, True, True, True, threat_prob=0.25),
+    "T6": RegimeConfig("T6", 0.40, 0.30, 0.20, 0.10, 0.10, True, True, True, threat_prob=0.50),
     # Perbaikan regresi blokir 1 langkah (Kelas A) di sisi pelatihan
     "T4_fixA": RegimeConfig(
         "T4_fixA",
@@ -262,6 +273,11 @@ def train_one_run(
         else:
             opp_kind = "mm1" if rng.random() < 0.5 else "mm2"
 
+        # Rezim tanpa kurikulum tidak mengambil angka acak di sini, sehingga hasilnya tidak berubah
+        threat_episode = cfg.threat_prob > 0.0 and rng.random() < cfg.threat_prob
+        if threat_episode:
+            env.set_position(synthetic_threat_board(rng, agent_side), agent_side)
+
         pending_agent: Optional[Tuple[np.ndarray, int, float, int]] = None  # (s, a, shaping, repeat)
         done = False
 
@@ -305,7 +321,10 @@ def train_one_run(
                     pending_agent = (s, action, shaping, repeat)
             else:
                 # Giliran lawan
-                if opp_kind == "random":
+                finishing = immediate_winning_moves(env.board, cur_player) if threat_episode else []
+                if finishing:
+                    opp_action = finishing[0]
+                elif opp_kind == "random":
                     legal = np.flatnonzero(legal_mask(env.board))
                     opp_action = int(rng.choice(legal))
                 elif opp_kind == "latest":

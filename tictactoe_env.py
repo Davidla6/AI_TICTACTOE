@@ -159,6 +159,13 @@ class TicTacToe6x6:
         self.winner = None
         return encode_state(self.board, self.current_player)
 
+    def set_position(self, board: np.ndarray, current_player: int) -> None:
+        """Mulai dari posisi tertentu yang belum selesai (dipakai kurikulum ancaman)."""
+        self.board[:] = board
+        self.current_player = current_player
+        self.moves_played = int(np.count_nonzero(board))
+        self.winner = None
+
     def copy(self) -> "TicTacToe6x6":
         env = TicTacToe6x6()
         env.board = self.board.copy()
@@ -384,6 +391,26 @@ def immediate_winning_moves(board: np.ndarray, player: int) -> List[int]:
         if is_win:
             wins.append(a)
     return wins
+
+
+def synthetic_threat_board(rng: np.random.Generator, agent: int) -> np.ndarray:
+    """
+    Posisi sintetis kurikulum ancaman (T5/T6), giliran `agent`: lawan punya 3 tanda
+    dalam satu jendela 4 petak dan tepat satu petak kemenangan langsung, ditambah
+    0-2 tanda acak milik agen.
+    """
+    while True:
+        board = np.zeros(NUM_ACTIONS, dtype=np.int8)
+        window = WINDOWS_54[int(rng.integers(len(WINDOWS_54)))]
+        gap = int(rng.integers(WIN_K))
+        for i, cell in enumerate(window):
+            if i != gap:
+                board[cell] = -agent
+        extra = int(rng.integers(3))
+        board[rng.choice(np.flatnonzero(board == 0), size=extra, replace=False)] = agent
+        # Tolak tiga terbuka (dua petak menang) dan ancaman yang sudah terblokir
+        if len(immediate_winning_moves(board, -agent)) == 1:
+            return board
 
 
 def is_open_three_threat(board: np.ndarray, opp: int, opp_wins: List[int]) -> bool:
