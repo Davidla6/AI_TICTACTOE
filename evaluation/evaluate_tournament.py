@@ -86,6 +86,7 @@ def evaluate_pair(
     mm = MinimaxAlphaBeta(depth=int(opponent[2:])) if opponent.startswith("mm") else None
 
     wins = 0
+    wins_first = 0  # kemenangan saat agen menjadi pemain pertama
     draws = 0
     losses = 0
     loss_a = 0
@@ -131,6 +132,7 @@ def evaluate_pair(
 
             if winner == agent_side:
                 wins += 1
+                wins_first += agent_side == 1
             elif winner == 0:
                 draws += 1
             else:
@@ -156,6 +158,8 @@ def evaluate_pair(
     score, ci_lo, ci_hi = wilson_ci_95(score_sum, total)
     return {
         "wins": wins,
+        "wins_first": wins_first,
+        "loss_len_sum": sum(loss_lengths),
         "draws": draws,
         "losses": losses,
         "total": total,
@@ -192,6 +196,7 @@ def main() -> None:
                 agg = {
                     "wins": 0, "draws": 0, "losses": 0, "total": 0,
                     "loss_A": 0, "loss_B1": 0, "loss_B2": 0, "b_avoidable": 0,
+                    "wins_first": 0, "loss_len_sum": 0,
                 }
                 seed_scores: List[float] = []
                 ms_list: List[float] = []
@@ -228,6 +233,10 @@ def main() -> None:
                     "loss_B1": agg["loss_B1"],
                     "loss_B2": agg["loss_B2"],
                     "b_avoidable": agg["b_avoidable"],
+                    "wins_first": agg["wins_first"],
+                    "avg_loss_len": (
+                        round(agg["loss_len_sum"] / agg["losses"], 2) if agg["losses"] else ""
+                    ),
                     "avg_ms": round(float(np.mean(ms_list)), 4),
                 }
                 rows.append(row)

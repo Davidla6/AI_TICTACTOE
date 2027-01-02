@@ -33,11 +33,13 @@ DQN murni, 15.000 episode, 3 seed, 600 pertandingan melawan Random dan 2.400 mel
 ├── evaluation/
 │   ├── evaluate_tournament.py      turnamen multi-seed dan pola kekalahan
 │   ├── evaluate_blocking.py        kemampuan memblokir ancaman langsung
-│   └── benchmark_minimax.py        urutan langkah, baseline Minimax, waktu keputusan
+│   ├── benchmark_minimax.py        urutan langkah, baseline Minimax, waktu keputusan
+│   └── make_figures.py             grafik laporan dari hasil CSV
 ├── tests/                          uji otomatis
 ├── results/
 │   ├── checkpoints/                36 model dan catatan pelatihan
-│   └── tables/                     hasil evaluasi (CSV)
+│   ├── tables/                     hasil evaluasi (CSV)
+│   └── figures/                    grafik laporan
 └── docs/                           laporan
 ```
 
@@ -126,6 +128,8 @@ Satu model (15.000 episode) butuh sekitar 5–10 menit, tergantung komputer. Unt
 | `python -m evaluation.evaluate_blocking --regimes T3 T4 T4-mm30 T5 T6` | `table_3_13.csv` | Tabel 3.13 |
 | `python -m evaluation.benchmark_minimax` | `table_3_2.csv`, `table_3_7.csv`, `table_3_8.csv` | Tabel 3.2, 3.7, 3.8 |
 | `python -m training.qlearning_tabular` | `qlearning_summary.csv`, `qlearning_curve.csv`, `state_growth_6x6.csv` | Tabel 3.3, Gambar 3.2 |
+
+Grafik laporan (Gambar 3.1–3.7) dibuat dengan `python -m evaluation.make_figures`, yang membutuhkan `pip install matplotlib`. Hasilnya ada di `results/figures/`.
 
 Catatan pelatihan untuk Tabel 3.4 dan 3.9 serta Gambar 3.3 ada di `results/checkpoints/train_summary.json` dan `learning_curves.csv`.
 
