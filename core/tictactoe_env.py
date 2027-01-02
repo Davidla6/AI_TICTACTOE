@@ -11,8 +11,12 @@ Disesuaikan persis dengan spesifikasi Progres 3 Proyek Akhir AI:
 """
 
 from __future__ import annotations
+import ctypes
+
 import numpy as np
 from typing import List, Optional, Tuple
+
+from core import c_backend
 
 BOARD_SIZE = 6
 WIN_K = 4
@@ -155,6 +159,13 @@ class TicTacToe6x6:
         self.winner = None
         return encode_state(self.board, self.current_player)
 
+    def set_position(self, board: np.ndarray, current_player: int) -> None:
+        """Mulai dari posisi tertentu yang belum selesai (dipakai kurikulum ancaman)."""
+        self.board[:] = board
+        self.current_player = current_player
+        self.moves_played = int(np.count_nonzero(board))
+        self.winner = None
+
     def copy(self) -> "TicTacToe6x6":
         env = TicTacToe6x6()
         env.board = self.board.copy()
@@ -215,6 +226,8 @@ def evaluate_board(board: np.ndarray, player: int) -> int:
     E(s) = skor 54 jendela 4 petak (bobot 1, 10, 100 untuk 1, 2, 3 tanda)
            dikurangi skor lawan, ditambah bonus 4 petak tengah (+3 per tanda).
     """
+    if c_backend.lib is not None:
+        return c_backend.lib.evaluate_board_c(board, player)
     score = 0
     opp = -player
     b = board
@@ -263,13 +276,35 @@ def _check_win_at(board: np.ndarray, action: int, player: int) -> bool:
 
 
 class MinimaxAlphaBeta:
-    """Agen Minimax alpha-beta dengan urutan tengah dulu dan batas kedalaman."""
+    """
+    Agen Minimax alpha-beta dengan batas kedalaman. Urutan langkah (`order`):
+    'none' (indeks petak), 'center' (tengah dulu, konfigurasi final), 'eval' (urut nilai).
+    """
 
-    def __init__(self, depth: int = 2, noise: float = 0.0, seed: int = 0) -> None:
+    ORDERS = ("none", "center", "eval")
+
+    def __init__(
+        self, depth: int = 2, noise: float = 0.0, seed: int = 0, order: str = "center"
+    ) -> None:
+        self.order = self.ORDERS.index(order)
         self.depth = depth
         self.noise = noise
         self.rng = np.random.default_rng(seed)
         self.last_nodes = 0
+
+    def _ordered_moves(self, board: np.ndarray, turn: int) -> List[int]:
+        if self.order == 0:
+            return [a for a in range(NUM_ACTIONS) if board[a] == 0]
+        moves = [a for a in CENTER_FIRST_ORDER if board[a] == 0]
+        if self.order == 2:
+            keys = {}
+            for a in moves:
+                board[a] = turn
+                win = _check_win_at(board, a, turn)
+                keys[a] = TERMINAL_SCORE if win else evaluate_board(board, turn)
+                board[a] = 0
+            moves.sort(key=lambda a: -keys[a])
+        return moves
 
     def _alphabeta(
         self,
@@ -288,9 +323,7 @@ class MinimaxAlphaBeta:
         turn = root_player if maximizing else -root_player
         best = -10_000_000 if maximizing else 10_000_000
 
-        for a in CENTER_FIRST_ORDER:
-            if board[a] != 0:
-                continue
+        for a in self._ordered_moves(board, turn):
             board[a] = turn
             if _check_win_at(board, a, turn):
                 val = (
@@ -329,13 +362,21 @@ class MinimaxAlphaBeta:
             return int(self.rng.choice(legal))
 
         b = board.copy()
+        if c_backend.lib is not None:
+            nodes = ctypes.c_longlong(0)
+            action = c_backend.lib.minimax_best_move(
+                b, player, self.depth, self.order, ctypes.byref(nodes)
+            )
+            self.last_nodes = nodes.value
+            return action
+
         moves_played = int(np.count_nonzero(b))
         best_val = -10_000_000
         best_action = legal[0]
         alpha = -10_000_000
         beta = 10_000_000
 
-        for a in legal:
+        for a in self._ordered_moves(b, player):
             b[a] = player
             if _check_win_at(b, a, player):
                 val = TERMINAL_SCORE - 1
@@ -358,6 +399,10 @@ class MinimaxAlphaBeta:
 
 def immediate_winning_moves(board: np.ndarray, player: int) -> List[int]:
     """Semua petak kosong yang langsung memberi kemenangan 4-berurutan untuk player."""
+    if c_backend.lib is not None:
+        out = np.empty(NUM_ACTIONS, dtype=np.int32)
+        count = c_backend.lib.winning_moves_c(board, player, out)
+        return out[:count].tolist()
     wins: List[int] = []
     for a in CENTER_FIRST_ORDER:
         if board[a] != 0:
@@ -370,6 +415,26 @@ def immediate_winning_moves(board: np.ndarray, player: int) -> List[int]:
     return wins
 
 
+def synthetic_threat_board(rng: np.random.Generator, agent: int) -> np.ndarray:
+    """
+    Posisi sintetis kurikulum ancaman (T5/T6), giliran `agent`: lawan punya 3 tanda
+    dalam satu jendela 4 petak dan tepat satu petak kemenangan langsung, ditambah
+    0-2 tanda acak milik agen.
+    """
+    while True:
+        board = np.zeros(NUM_ACTIONS, dtype=np.int8)
+        window = WINDOWS_54[int(rng.integers(len(WINDOWS_54)))]
+        gap = int(rng.integers(WIN_K))
+        for i, cell in enumerate(window):
+            if i != gap:
+                board[cell] = -agent
+        extra = int(rng.integers(3))
+        board[rng.choice(np.flatnonzero(board == 0), size=extra, replace=False)] = agent
+        # Tolak tiga terbuka (dua petak menang) dan ancaman yang sudah terblokir
+        if len(immediate_winning_moves(board, -agent)) == 1:
+            return board
+
+
 def is_open_three_threat(board: np.ndarray, opp: int, opp_wins: List[int]) -> bool:
     """
     True (B1) jika >= 2 petak kemenangan lawan berada pada satu garis lurus
@@ -377,32 +442,17 @@ def is_open_three_threat(board: np.ndarray, opp: int, opp_wins: List[int]) -> bo
     """
     if len(opp_wins) < 2:
         return False
-    win_set = set(opp_wins)
+    # Jendela ancaman: 3 tanda lawan + 1 petak kosong (petak kemenangan)
+    threats = []
     for w in WINDOWS_54:
-        empty_in_w = [idx for idx in w if board[idx] == 0]
-        opp_in_w = sum(1 for idx in w if board[idx] == opp)
-        if len(empty_in_w) == 1 and opp_in_w == 3:
-            continue
-    # Cek apakah ada dua petak kemenangan yang selisih koordinatnya kolinear jarak <= 4
-    coords = [(idx // BOARD_SIZE, idx % BOARD_SIZE) for idx in opp_wins]
-    for i in range(len(coords)):
-        r1, c1 = coords[i]
-        for j in range(i + 1, len(coords)):
-            r2, c2 = coords[j]
-            dr = r2 - r1
-            dc = c2 - c1
-            if dr == 0 or dc == 0 or abs(dr) == abs(dc):
-                # Cek apakah di antara keduanya seluruh petak milik lawan
-                steps = max(abs(dr), abs(dc))
-                if steps <= 4:
-                    sr = 0 if dr == 0 else dr // abs(dr)
-                    sc = 0 if dc == 0 else dc // abs(dc)
-                    between_opp = all(
-                        board[(r1 + k * sr) * BOARD_SIZE + (c1 + k * sc)] == opp
-                        for k in range(1, steps)
-                    )
-                    if between_opp:
-                        return True
+        empty = [idx for idx in w if board[idx] == 0]
+        if len(empty) == 1 and all(board[idx] == opp for idx in w if idx != empty[0]):
+            threats.append((set(w), empty[0]))
+    # Pada papan 6x6, dua jendela berbagi >= 2 petak hanya jika segaris
+    for i, (w1, e1) in enumerate(threats):
+        for w2, e2 in threats[i + 1 :]:
+            if e1 != e2 and len(w1 & w2) >= 2:
+                return True
     return False
 
 
@@ -427,6 +477,8 @@ def classify_threat_state(board: np.ndarray, opp: int) -> Optional[str]:
 def has_double_threat_reply(board: np.ndarray, opp: int) -> bool:
     """True jika lawan dapat membentuk >=2 petak kemenangan hanya dengan 1 langkah."""
     b = board.copy()
+    if c_backend.lib is not None:
+        return bool(c_backend.lib.double_threat_reply_c(b, opp))
     for a in CENTER_FIRST_ORDER:
         if b[a] != 0:
             continue

@@ -6,7 +6,7 @@ serta analisis pola kekalahan (Kelas A, B1, B2) dan perbandingan mode:
   - taktis2 : DQN + aturan taktis 2 langkah (+ hindari ancaman ganda Kelas B)
 
 Contoh penggunaan:
-  python evaluate_tournament.py --ckpt-dir results/checkpoints \
+  python -m evaluation.evaluate_tournament --ckpt-dir results/checkpoints \
     --regimes T3 T3+sym T3+ddqn T3+mm30 T4 T4_fixA \
     --modes pure taktis1 taktis2 \
     --opponents random mm1 mm2 mm3 mm4 \
@@ -23,8 +23,9 @@ from typing import Dict, List, Tuple
 
 import numpy as np
 
-from dqn_numpy import ConvDQNNumPy
-from tictactoe_env import (
+from core.c_backend import backend_name
+from core.dqn_numpy import ConvDQNNumPy
+from core.tictactoe_env import (
     MinimaxAlphaBeta,
     TicTacToe6x6,
     apply_tactical_overlay,
@@ -32,6 +33,7 @@ from tictactoe_env import (
     encode_state,
     generate_openings,
     has_double_threat_reply,
+    immediate_winning_moves,
     legal_mask,
 )
 
@@ -48,6 +50,23 @@ def wilson_ci_95(score_sum: float, n: int) -> Tuple[float, float, float]:
     center = (p + (z * z) / (2.0 * n)) / denom
     half = (z * math.sqrt((p * (1.0 - p) + (z * z) / (4.0 * n)) / n)) / denom
     return p, max(0.0, center - half), min(1.0, center + half)
+
+
+def double_threat_avoidable(board: np.ndarray, agent: int) -> bool:
+    """
+    True jika agen punya langkah di `board` yang langsung menang, atau yang membuat
+    lawan tidak bisa menang langsung maupun membentuk ancaman ganda di giliran berikutnya.
+    """
+    if immediate_winning_moves(board, agent):
+        return True
+    b = board.copy()
+    for cand in np.flatnonzero(legal_mask(b)):
+        b[cand] = agent
+        safe = not immediate_winning_moves(b, -agent) and not has_double_threat_reply(b, -agent)
+        b[cand] = 0
+        if safe:
+            return True
+    return False
 
 
 def evaluate_pair(
@@ -67,6 +86,7 @@ def evaluate_pair(
     mm = MinimaxAlphaBeta(depth=int(opponent[2:])) if opponent.startswith("mm") else None
 
     wins = 0
+    wins_first = 0  # kemenangan saat agen menjadi pemain pertama
     draws = 0
     losses = 0
     loss_a = 0
@@ -84,13 +104,15 @@ def evaluate_pair(
             done = False
             winner = 0
             last_agent_threat: str | None = None
-            prev_board_before_agent: np.ndarray | None = None
+            # Papan pada giliran agen yang terakhir, dan satu giliran agen sebelumnya
+            last_board: np.ndarray | None = None
+            prev_board: np.ndarray | None = None
 
             while not done:
                 if env.current_player == agent_side:
                     board_before = env.board.copy()
                     threat_now = classify_threat_state(board_before, -agent_side)
-                    prev_board_before_agent = board_before
+                    prev_board, last_board = last_board, board_before
                     last_agent_threat = threat_now
 
                     t0 = time.perf_counter()
@@ -110,6 +132,7 @@ def evaluate_pair(
 
             if winner == agent_side:
                 wins += 1
+                wins_first += agent_side == 1
             elif winner == 0:
                 draws += 1
             else:
@@ -126,18 +149,8 @@ def evaluate_pair(
                     # klasifikasikan ulang sebagai A (gagal menutup ancaman yang muncul)
                     loss_a += 1
 
-                if last_agent_threat in ("B1", "B2") and prev_board_before_agent is not None:
-                    # Cek apakah satu giliran sebelumnya ada langkah yang tidak membuka double threat
-                    b_test = prev_board_before_agent.copy()
-                    can_avoid = False
-                    for cand in np.flatnonzero(legal_mask(b_test)):
-                        b_test[cand] = agent_side
-                        if not has_double_threat_reply(b_test, -agent_side):
-                            can_avoid = True
-                            b_test[cand] = 0
-                            break
-                        b_test[cand] = 0
-                    if can_avoid:
+                if last_agent_threat in ("B1", "B2") and prev_board is not None:
+                    if double_threat_avoidable(prev_board, agent_side):
                         b_avoidable += 1
 
     total = wins + draws + losses
@@ -145,6 +158,8 @@ def evaluate_pair(
     score, ci_lo, ci_hi = wilson_ci_95(score_sum, total)
     return {
         "wins": wins,
+        "wins_first": wins_first,
+        "loss_len_sum": sum(loss_lengths),
         "draws": draws,
         "losses": losses,
         "total": total,
@@ -168,8 +183,9 @@ def main() -> None:
     parser.add_argument("--opponents", nargs="+", default=["random", "mm1", "mm2", "mm3", "mm4"])
     parser.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     parser.add_argument("--openings", type=int, default=100)
-    parser.add_argument("--out-csv", type=str, default="results/tournament_summary.csv")
+    parser.add_argument("--out-csv", type=str, default="results/tables/tournament_summary.csv")
     args = parser.parse_args()
+    print(f"Backend Minimax/taktis: {backend_name()}")
 
     openings = generate_openings(args.openings, seed=1234)
     rows: List[dict] = []
@@ -180,6 +196,7 @@ def main() -> None:
                 agg = {
                     "wins": 0, "draws": 0, "losses": 0, "total": 0,
                     "loss_A": 0, "loss_B1": 0, "loss_B2": 0, "b_avoidable": 0,
+                    "wins_first": 0, "loss_len_sum": 0,
                 }
                 seed_scores: List[float] = []
                 ms_list: List[float] = []
@@ -216,6 +233,10 @@ def main() -> None:
                     "loss_B1": agg["loss_B1"],
                     "loss_B2": agg["loss_B2"],
                     "b_avoidable": agg["b_avoidable"],
+                    "wins_first": agg["wins_first"],
+                    "avg_loss_len": (
+                        round(agg["loss_len_sum"] / agg["losses"], 2) if agg["losses"] else ""
+                    ),
                     "avg_ms": round(float(np.mean(ms_list)), 4),
                 }
                 rows.append(row)

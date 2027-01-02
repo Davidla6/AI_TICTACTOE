@@ -28,8 +28,8 @@ from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 
-from dqn_numpy import ConvDQNNumPy
-from tictactoe_env import (
+from core.dqn_numpy import ConvDQNNumPy
+from core.tictactoe_env import (
     BOARD_SIZE,
     MinimaxAlphaBeta,
     NUM_ACTIONS,

@@ -1,0 +1,2486 @@
+[
+  {
+    "regime": "T1",
+    "seed": 0,
+    "episodes": 15000,
+    "train_seconds": 477.61,
+    "updates": 46139,
+    "agent_steps": 184621,
+    "pool_size": 0,
+    "final_val_vs_random": 0.54,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.39
+      ],
+      [
+        3000,
+        0.46
+      ],
+      [
+        4500,
+        0.46
+      ],
+      [
+        6000,
+        0.43
+      ],
+      [
+        7500,
+        0.38
+      ],
+      [
+        9000,
+        0.54
+      ],
+      [
+        10500,
+        0.62
+      ],
+      [
+        12000,
+        0.655
+      ],
+      [
+        13500,
+        0.54
+      ],
+      [
+        15000,
+        0.54
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T1_seed0.npz",
+    "config": {
+      "name": "T1",
+      "pool_prob": 0.0,
+      "latest_prob": 0.0,
+      "random_prob": 1.0,
+      "minimax_prob": 0.0,
+      "minimax_noise": 0.0,
+      "use_symmetry": false,
+      "use_double_dqn": false,
+      "use_pool": false,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T1",
+    "seed": 1,
+    "episodes": 15000,
+    "train_seconds": 677.76,
+    "updates": 45488,
+    "agent_steps": 182016,
+    "pool_size": 0,
+    "final_val_vs_random": 0.585,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.405
+      ],
+      [
+        3000,
+        0.55
+      ],
+      [
+        4500,
+        0.525
+      ],
+      [
+        6000,
+        0.515
+      ],
+      [
+        7500,
+        0.435
+      ],
+      [
+        9000,
+        0.53
+      ],
+      [
+        10500,
+        0.625
+      ],
+      [
+        12000,
+        0.56
+      ],
+      [
+        13500,
+        0.65
+      ],
+      [
+        15000,
+        0.585
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T1_seed1.npz",
+    "config": {
+      "name": "T1",
+      "pool_prob": 0.0,
+      "latest_prob": 0.0,
+      "random_prob": 1.0,
+      "minimax_prob": 0.0,
+      "minimax_noise": 0.0,
+      "use_symmetry": false,
+      "use_double_dqn": false,
+      "use_pool": false,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T1",
+    "seed": 2,
+    "episodes": 15000,
+    "train_seconds": 690.22,
+    "updates": 46121,
+    "agent_steps": 184548,
+    "pool_size": 0,
+    "final_val_vs_random": 0.66,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.41
+      ],
+      [
+        3000,
+        0.42
+      ],
+      [
+        4500,
+        0.465
+      ],
+      [
+        6000,
+        0.415
+      ],
+      [
+        7500,
+        0.48
+      ],
+      [
+        9000,
+        0.495
+      ],
+      [
+        10500,
+        0.505
+      ],
+      [
+        12000,
+        0.56
+      ],
+      [
+        13500,
+        0.6
+      ],
+      [
+        15000,
+        0.66
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T1_seed2.npz",
+    "config": {
+      "name": "T1",
+      "pool_prob": 0.0,
+      "latest_prob": 0.0,
+      "random_prob": 1.0,
+      "minimax_prob": 0.0,
+      "minimax_noise": 0.0,
+      "use_symmetry": false,
+      "use_double_dqn": false,
+      "use_pool": false,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T2",
+    "seed": 0,
+    "episodes": 15000,
+    "train_seconds": 493.98,
+    "updates": 45796,
+    "agent_steps": 183249,
+    "pool_size": 0,
+    "final_val_vs_random": 0.65,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.39
+      ],
+      [
+        3000,
+        0.505
+      ],
+      [
+        4500,
+        0.42
+      ],
+      [
+        6000,
+        0.5
+      ],
+      [
+        7500,
+        0.45
+      ],
+      [
+        9000,
+        0.6
+      ],
+      [
+        10500,
+        0.64
+      ],
+      [
+        12000,
+        0.765
+      ],
+      [
+        13500,
+        0.62
+      ],
+      [
+        15000,
+        0.65
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T2_seed0.npz",
+    "config": {
+      "name": "T2",
+      "pool_prob": 0.0,
+      "latest_prob": 1.0,
+      "random_prob": 0.0,
+      "minimax_prob": 0.0,
+      "minimax_noise": 0.0,
+      "use_symmetry": false,
+      "use_double_dqn": false,
+      "use_pool": false,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T2",
+    "seed": 1,
+    "episodes": 15000,
+    "train_seconds": 730.7,
+    "updates": 46015,
+    "agent_steps": 184124,
+    "pool_size": 0,
+    "final_val_vs_random": 0.62,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.43
+      ],
+      [
+        3000,
+        0.425
+      ],
+      [
+        4500,
+        0.555
+      ],
+      [
+        6000,
+        0.41
+      ],
+      [
+        7500,
+        0.575
+      ],
+      [
+        9000,
+        0.55
+      ],
+      [
+        10500,
+        0.56
+      ],
+      [
+        12000,
+        0.72
+      ],
+      [
+        13500,
+        0.605
+      ],
+      [
+        15000,
+        0.62
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T2_seed1.npz",
+    "config": {
+      "name": "T2",
+      "pool_prob": 0.0,
+      "latest_prob": 1.0,
+      "random_prob": 0.0,
+      "minimax_prob": 0.0,
+      "minimax_noise": 0.0,
+      "use_symmetry": false,
+      "use_double_dqn": false,
+      "use_pool": false,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T2",
+    "seed": 2,
+    "episodes": 15000,
+    "train_seconds": 384.36,
+    "updates": 46045,
+    "agent_steps": 184245,
+    "pool_size": 0,
+    "final_val_vs_random": 0.59,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.375
+      ],
+      [
+        3000,
+        0.44
+      ],
+      [
+        4500,
+        0.39
+      ],
+      [
+        6000,
+        0.44
+      ],
+      [
+        7500,
+        0.51
+      ],
+      [
+        9000,
+        0.47
+      ],
+      [
+        10500,
+        0.57
+      ],
+      [
+        12000,
+        0.62
+      ],
+      [
+        13500,
+        0.56
+      ],
+      [
+        15000,
+        0.59
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T2_seed2.npz",
+    "config": {
+      "name": "T2",
+      "pool_prob": 0.0,
+      "latest_prob": 1.0,
+      "random_prob": 0.0,
+      "minimax_prob": 0.0,
+      "minimax_noise": 0.0,
+      "use_symmetry": false,
+      "use_double_dqn": false,
+      "use_pool": false,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T3",
+    "seed": 0,
+    "episodes": 15000,
+    "train_seconds": 535.15,
+    "updates": 44380,
+    "agent_steps": 177584,
+    "pool_size": 6,
+    "final_val_vs_random": 0.69,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.3
+      ],
+      [
+        3000,
+        0.485
+      ],
+      [
+        4500,
+        0.47
+      ],
+      [
+        6000,
+        0.49
+      ],
+      [
+        7500,
+        0.545
+      ],
+      [
+        9000,
+        0.445
+      ],
+      [
+        10500,
+        0.535
+      ],
+      [
+        12000,
+        0.61
+      ],
+      [
+        13500,
+        0.55
+      ],
+      [
+        15000,
+        0.69
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T3_seed0.npz",
+    "config": {
+      "name": "T3",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.2,
+      "minimax_prob": 0.1,
+      "minimax_noise": 0.1,
+      "use_symmetry": false,
+      "use_double_dqn": false,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T3",
+    "seed": 1,
+    "episodes": 15000,
+    "train_seconds": 406.62,
+    "updates": 42983,
+    "agent_steps": 171999,
+    "pool_size": 4,
+    "final_val_vs_random": 0.545,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.425
+      ],
+      [
+        3000,
+        0.535
+      ],
+      [
+        4500,
+        0.555
+      ],
+      [
+        6000,
+        0.46
+      ],
+      [
+        7500,
+        0.505
+      ],
+      [
+        9000,
+        0.48
+      ],
+      [
+        10500,
+        0.47
+      ],
+      [
+        12000,
+        0.54
+      ],
+      [
+        13500,
+        0.615
+      ],
+      [
+        15000,
+        0.545
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T3_seed1.npz",
+    "config": {
+      "name": "T3",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.2,
+      "minimax_prob": 0.1,
+      "minimax_noise": 0.1,
+      "use_symmetry": false,
+      "use_double_dqn": false,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T3",
+    "seed": 2,
+    "episodes": 15000,
+    "train_seconds": 375.16,
+    "updates": 43284,
+    "agent_steps": 173201,
+    "pool_size": 8,
+    "final_val_vs_random": 0.71,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.32
+      ],
+      [
+        3000,
+        0.44
+      ],
+      [
+        4500,
+        0.425
+      ],
+      [
+        6000,
+        0.505
+      ],
+      [
+        7500,
+        0.55
+      ],
+      [
+        9000,
+        0.51
+      ],
+      [
+        10500,
+        0.59
+      ],
+      [
+        12000,
+        0.69
+      ],
+      [
+        13500,
+        0.54
+      ],
+      [
+        15000,
+        0.71
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T3_seed2.npz",
+    "config": {
+      "name": "T3",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.2,
+      "minimax_prob": 0.1,
+      "minimax_noise": 0.1,
+      "use_symmetry": false,
+      "use_double_dqn": false,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T3+sym",
+    "seed": 0,
+    "episodes": 15000,
+    "train_seconds": 704.93,
+    "updates": 38710,
+    "agent_steps": 154850,
+    "pool_size": 6,
+    "final_val_vs_random": 0.78,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.545
+      ],
+      [
+        3000,
+        0.66
+      ],
+      [
+        4500,
+        0.815
+      ],
+      [
+        6000,
+        0.83
+      ],
+      [
+        7500,
+        0.69
+      ],
+      [
+        9000,
+        0.7
+      ],
+      [
+        10500,
+        0.82
+      ],
+      [
+        12000,
+        0.81
+      ],
+      [
+        13500,
+        0.81
+      ],
+      [
+        15000,
+        0.78
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T3+sym_seed0.npz",
+    "config": {
+      "name": "T3+sym",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.2,
+      "minimax_prob": 0.1,
+      "minimax_noise": 0.1,
+      "use_symmetry": true,
+      "use_double_dqn": false,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T3+sym",
+    "seed": 1,
+    "episodes": 15000,
+    "train_seconds": 510.25,
+    "updates": 39323,
+    "agent_steps": 157303,
+    "pool_size": 8,
+    "final_val_vs_random": 0.75,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.6
+      ],
+      [
+        3000,
+        0.73
+      ],
+      [
+        4500,
+        0.67
+      ],
+      [
+        6000,
+        0.58
+      ],
+      [
+        7500,
+        0.81
+      ],
+      [
+        9000,
+        0.84
+      ],
+      [
+        10500,
+        0.82
+      ],
+      [
+        12000,
+        0.875
+      ],
+      [
+        13500,
+        0.87
+      ],
+      [
+        15000,
+        0.75
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T3+sym_seed1.npz",
+    "config": {
+      "name": "T3+sym",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.2,
+      "minimax_prob": 0.1,
+      "minimax_noise": 0.1,
+      "use_symmetry": true,
+      "use_double_dqn": false,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T3+sym",
+    "seed": 2,
+    "episodes": 15000,
+    "train_seconds": 555.08,
+    "updates": 40562,
+    "agent_steps": 162257,
+    "pool_size": 6,
+    "final_val_vs_random": 0.83,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.545
+      ],
+      [
+        3000,
+        0.61
+      ],
+      [
+        4500,
+        0.7
+      ],
+      [
+        6000,
+        0.755
+      ],
+      [
+        7500,
+        0.815
+      ],
+      [
+        9000,
+        0.78
+      ],
+      [
+        10500,
+        0.73
+      ],
+      [
+        12000,
+        0.82
+      ],
+      [
+        13500,
+        0.77
+      ],
+      [
+        15000,
+        0.83
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T3+sym_seed2.npz",
+    "config": {
+      "name": "T3+sym",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.2,
+      "minimax_prob": 0.1,
+      "minimax_noise": 0.1,
+      "use_symmetry": true,
+      "use_double_dqn": false,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T3+ddqn",
+    "seed": 0,
+    "episodes": 15000,
+    "train_seconds": 592.66,
+    "updates": 41635,
+    "agent_steps": 166605,
+    "pool_size": 7,
+    "final_val_vs_random": 0.62,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.48
+      ],
+      [
+        3000,
+        0.385
+      ],
+      [
+        4500,
+        0.445
+      ],
+      [
+        6000,
+        0.48
+      ],
+      [
+        7500,
+        0.555
+      ],
+      [
+        9000,
+        0.515
+      ],
+      [
+        10500,
+        0.675
+      ],
+      [
+        12000,
+        0.625
+      ],
+      [
+        13500,
+        0.66
+      ],
+      [
+        15000,
+        0.62
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T3+ddqn_seed0.npz",
+    "config": {
+      "name": "T3+ddqn",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.2,
+      "minimax_prob": 0.1,
+      "minimax_noise": 0.1,
+      "use_symmetry": false,
+      "use_double_dqn": true,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T3+ddqn",
+    "seed": 1,
+    "episodes": 15000,
+    "train_seconds": 461.13,
+    "updates": 41600,
+    "agent_steps": 166465,
+    "pool_size": 5,
+    "final_val_vs_random": 0.575,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.485
+      ],
+      [
+        3000,
+        0.54
+      ],
+      [
+        4500,
+        0.515
+      ],
+      [
+        6000,
+        0.44
+      ],
+      [
+        7500,
+        0.58
+      ],
+      [
+        9000,
+        0.63
+      ],
+      [
+        10500,
+        0.52
+      ],
+      [
+        12000,
+        0.68
+      ],
+      [
+        13500,
+        0.71
+      ],
+      [
+        15000,
+        0.575
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T3+ddqn_seed1.npz",
+    "config": {
+      "name": "T3+ddqn",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.2,
+      "minimax_prob": 0.1,
+      "minimax_noise": 0.1,
+      "use_symmetry": false,
+      "use_double_dqn": true,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T3+ddqn",
+    "seed": 2,
+    "episodes": 15000,
+    "train_seconds": 416.54,
+    "updates": 42246,
+    "agent_steps": 169049,
+    "pool_size": 5,
+    "final_val_vs_random": 0.595,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.525
+      ],
+      [
+        3000,
+        0.45
+      ],
+      [
+        4500,
+        0.46
+      ],
+      [
+        6000,
+        0.53
+      ],
+      [
+        7500,
+        0.575
+      ],
+      [
+        9000,
+        0.635
+      ],
+      [
+        10500,
+        0.56
+      ],
+      [
+        12000,
+        0.64
+      ],
+      [
+        13500,
+        0.72
+      ],
+      [
+        15000,
+        0.595
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T3+ddqn_seed2.npz",
+    "config": {
+      "name": "T3+ddqn",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.2,
+      "minimax_prob": 0.1,
+      "minimax_noise": 0.1,
+      "use_symmetry": false,
+      "use_double_dqn": true,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T3+mm30",
+    "seed": 0,
+    "episodes": 15000,
+    "train_seconds": 477.13,
+    "updates": 37561,
+    "agent_steps": 150311,
+    "pool_size": 6,
+    "final_val_vs_random": 0.6,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.48
+      ],
+      [
+        3000,
+        0.355
+      ],
+      [
+        4500,
+        0.415
+      ],
+      [
+        6000,
+        0.52
+      ],
+      [
+        7500,
+        0.395
+      ],
+      [
+        9000,
+        0.58
+      ],
+      [
+        10500,
+        0.565
+      ],
+      [
+        12000,
+        0.59
+      ],
+      [
+        13500,
+        0.59
+      ],
+      [
+        15000,
+        0.6
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T3+mm30_seed0.npz",
+    "config": {
+      "name": "T3+mm30",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.0,
+      "minimax_prob": 0.3,
+      "minimax_noise": 0.0,
+      "use_symmetry": false,
+      "use_double_dqn": false,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T3+mm30",
+    "seed": 1,
+    "episodes": 15000,
+    "train_seconds": 369.37,
+    "updates": 37354,
+    "agent_steps": 149483,
+    "pool_size": 3,
+    "final_val_vs_random": 0.68,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.435
+      ],
+      [
+        3000,
+        0.485
+      ],
+      [
+        4500,
+        0.42
+      ],
+      [
+        6000,
+        0.37
+      ],
+      [
+        7500,
+        0.45
+      ],
+      [
+        9000,
+        0.555
+      ],
+      [
+        10500,
+        0.555
+      ],
+      [
+        12000,
+        0.5
+      ],
+      [
+        13500,
+        0.615
+      ],
+      [
+        15000,
+        0.68
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T3+mm30_seed1.npz",
+    "config": {
+      "name": "T3+mm30",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.0,
+      "minimax_prob": 0.3,
+      "minimax_noise": 0.0,
+      "use_symmetry": false,
+      "use_double_dqn": false,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T3+mm30",
+    "seed": 2,
+    "episodes": 15000,
+    "train_seconds": 329.32,
+    "updates": 37481,
+    "agent_steps": 149991,
+    "pool_size": 6,
+    "final_val_vs_random": 0.61,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.455
+      ],
+      [
+        3000,
+        0.365
+      ],
+      [
+        4500,
+        0.41
+      ],
+      [
+        6000,
+        0.495
+      ],
+      [
+        7500,
+        0.52
+      ],
+      [
+        9000,
+        0.5
+      ],
+      [
+        10500,
+        0.505
+      ],
+      [
+        12000,
+        0.55
+      ],
+      [
+        13500,
+        0.69
+      ],
+      [
+        15000,
+        0.61
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T3+mm30_seed2.npz",
+    "config": {
+      "name": "T3+mm30",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.0,
+      "minimax_prob": 0.3,
+      "minimax_noise": 0.0,
+      "use_symmetry": false,
+      "use_double_dqn": false,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T4-sym",
+    "seed": 0,
+    "episodes": 15000,
+    "train_seconds": 533.08,
+    "updates": 36194,
+    "agent_steps": 144841,
+    "pool_size": 6,
+    "final_val_vs_random": 0.75,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.53
+      ],
+      [
+        3000,
+        0.5
+      ],
+      [
+        4500,
+        0.57
+      ],
+      [
+        6000,
+        0.575
+      ],
+      [
+        7500,
+        0.41
+      ],
+      [
+        9000,
+        0.495
+      ],
+      [
+        10500,
+        0.56
+      ],
+      [
+        12000,
+        0.65
+      ],
+      [
+        13500,
+        0.62
+      ],
+      [
+        15000,
+        0.75
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T4-sym_seed0.npz",
+    "config": {
+      "name": "T4-sym",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.0,
+      "minimax_prob": 0.3,
+      "minimax_noise": 0.0,
+      "use_symmetry": false,
+      "use_double_dqn": true,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T4-sym",
+    "seed": 1,
+    "episodes": 15000,
+    "train_seconds": 683.31,
+    "updates": 35922,
+    "agent_steps": 143753,
+    "pool_size": 6,
+    "final_val_vs_random": 0.59,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.48
+      ],
+      [
+        3000,
+        0.56
+      ],
+      [
+        4500,
+        0.47
+      ],
+      [
+        6000,
+        0.51
+      ],
+      [
+        7500,
+        0.38
+      ],
+      [
+        9000,
+        0.51
+      ],
+      [
+        10500,
+        0.51
+      ],
+      [
+        12000,
+        0.58
+      ],
+      [
+        13500,
+        0.57
+      ],
+      [
+        15000,
+        0.59
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T4-sym_seed1.npz",
+    "config": {
+      "name": "T4-sym",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.0,
+      "minimax_prob": 0.3,
+      "minimax_noise": 0.0,
+      "use_symmetry": false,
+      "use_double_dqn": true,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T4-sym",
+    "seed": 2,
+    "episodes": 15000,
+    "train_seconds": 448.34,
+    "updates": 36542,
+    "agent_steps": 146235,
+    "pool_size": 6,
+    "final_val_vs_random": 0.52,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.49
+      ],
+      [
+        3000,
+        0.58
+      ],
+      [
+        4500,
+        0.495
+      ],
+      [
+        6000,
+        0.45
+      ],
+      [
+        7500,
+        0.435
+      ],
+      [
+        9000,
+        0.505
+      ],
+      [
+        10500,
+        0.64
+      ],
+      [
+        12000,
+        0.69
+      ],
+      [
+        13500,
+        0.665
+      ],
+      [
+        15000,
+        0.52
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T4-sym_seed2.npz",
+    "config": {
+      "name": "T4-sym",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.0,
+      "minimax_prob": 0.3,
+      "minimax_noise": 0.0,
+      "use_symmetry": false,
+      "use_double_dqn": true,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T4-ddqn",
+    "seed": 0,
+    "episodes": 15000,
+    "train_seconds": 541.98,
+    "updates": 32589,
+    "agent_steps": 130365,
+    "pool_size": 6,
+    "final_val_vs_random": 0.83,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.59
+      ],
+      [
+        3000,
+        0.785
+      ],
+      [
+        4500,
+        0.77
+      ],
+      [
+        6000,
+        0.8
+      ],
+      [
+        7500,
+        0.79
+      ],
+      [
+        9000,
+        0.79
+      ],
+      [
+        10500,
+        0.83
+      ],
+      [
+        12000,
+        0.77
+      ],
+      [
+        13500,
+        0.835
+      ],
+      [
+        15000,
+        0.83
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T4-ddqn_seed0.npz",
+    "config": {
+      "name": "T4-ddqn",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.0,
+      "minimax_prob": 0.3,
+      "minimax_noise": 0.0,
+      "use_symmetry": true,
+      "use_double_dqn": false,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T4-ddqn",
+    "seed": 1,
+    "episodes": 15000,
+    "train_seconds": 493.52,
+    "updates": 33436,
+    "agent_steps": 133753,
+    "pool_size": 7,
+    "final_val_vs_random": 0.82,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.555
+      ],
+      [
+        3000,
+        0.6
+      ],
+      [
+        4500,
+        0.67
+      ],
+      [
+        6000,
+        0.66
+      ],
+      [
+        7500,
+        0.56
+      ],
+      [
+        9000,
+        0.74
+      ],
+      [
+        10500,
+        0.625
+      ],
+      [
+        12000,
+        0.81
+      ],
+      [
+        13500,
+        0.84
+      ],
+      [
+        15000,
+        0.82
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T4-ddqn_seed1.npz",
+    "config": {
+      "name": "T4-ddqn",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.0,
+      "minimax_prob": 0.3,
+      "minimax_noise": 0.0,
+      "use_symmetry": true,
+      "use_double_dqn": false,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T4-ddqn",
+    "seed": 2,
+    "episodes": 15000,
+    "train_seconds": 518.87,
+    "updates": 34089,
+    "agent_steps": 136367,
+    "pool_size": 7,
+    "final_val_vs_random": 0.88,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.435
+      ],
+      [
+        3000,
+        0.6
+      ],
+      [
+        4500,
+        0.86
+      ],
+      [
+        6000,
+        0.755
+      ],
+      [
+        7500,
+        0.77
+      ],
+      [
+        9000,
+        0.85
+      ],
+      [
+        10500,
+        0.86
+      ],
+      [
+        12000,
+        0.84
+      ],
+      [
+        13500,
+        0.77
+      ],
+      [
+        15000,
+        0.88
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T4-ddqn_seed2.npz",
+    "config": {
+      "name": "T4-ddqn",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.0,
+      "minimax_prob": 0.3,
+      "minimax_noise": 0.0,
+      "use_symmetry": true,
+      "use_double_dqn": false,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T4-mm30",
+    "seed": 0,
+    "episodes": 15000,
+    "train_seconds": 547.72,
+    "updates": 32899,
+    "agent_steps": 131607,
+    "pool_size": 7,
+    "final_val_vs_random": 0.84,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.91
+      ],
+      [
+        3000,
+        0.785
+      ],
+      [
+        4500,
+        0.73
+      ],
+      [
+        6000,
+        0.83
+      ],
+      [
+        7500,
+        0.78
+      ],
+      [
+        9000,
+        0.81
+      ],
+      [
+        10500,
+        0.89
+      ],
+      [
+        12000,
+        0.805
+      ],
+      [
+        13500,
+        0.85
+      ],
+      [
+        15000,
+        0.84
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T4-mm30_seed0.npz",
+    "config": {
+      "name": "T4-mm30",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.2,
+      "minimax_prob": 0.1,
+      "minimax_noise": 0.1,
+      "use_symmetry": true,
+      "use_double_dqn": true,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T4-mm30",
+    "seed": 1,
+    "episodes": 15000,
+    "train_seconds": 499.08,
+    "updates": 34112,
+    "agent_steps": 136459,
+    "pool_size": 6,
+    "final_val_vs_random": 0.9,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.69
+      ],
+      [
+        3000,
+        0.73
+      ],
+      [
+        4500,
+        0.82
+      ],
+      [
+        6000,
+        0.71
+      ],
+      [
+        7500,
+        0.8
+      ],
+      [
+        9000,
+        0.86
+      ],
+      [
+        10500,
+        0.86
+      ],
+      [
+        12000,
+        0.81
+      ],
+      [
+        13500,
+        0.75
+      ],
+      [
+        15000,
+        0.9
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T4-mm30_seed1.npz",
+    "config": {
+      "name": "T4-mm30",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.2,
+      "minimax_prob": 0.1,
+      "minimax_noise": 0.1,
+      "use_symmetry": true,
+      "use_double_dqn": true,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T4-mm30",
+    "seed": 2,
+    "episodes": 15000,
+    "train_seconds": 462.53,
+    "updates": 34203,
+    "agent_steps": 136822,
+    "pool_size": 8,
+    "final_val_vs_random": 0.88,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.62
+      ],
+      [
+        3000,
+        0.79
+      ],
+      [
+        4500,
+        0.73
+      ],
+      [
+        6000,
+        0.82
+      ],
+      [
+        7500,
+        0.88
+      ],
+      [
+        9000,
+        0.8
+      ],
+      [
+        10500,
+        0.85
+      ],
+      [
+        12000,
+        0.9
+      ],
+      [
+        13500,
+        0.805
+      ],
+      [
+        15000,
+        0.88
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T4-mm30_seed2.npz",
+    "config": {
+      "name": "T4-mm30",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.2,
+      "minimax_prob": 0.1,
+      "minimax_noise": 0.1,
+      "use_symmetry": true,
+      "use_double_dqn": true,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T4",
+    "seed": 0,
+    "episodes": 15000,
+    "train_seconds": 492.15,
+    "updates": 28350,
+    "agent_steps": 113411,
+    "pool_size": 7,
+    "final_val_vs_random": 0.96,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.79
+      ],
+      [
+        3000,
+        0.81
+      ],
+      [
+        4500,
+        0.88
+      ],
+      [
+        6000,
+        0.79
+      ],
+      [
+        7500,
+        0.96
+      ],
+      [
+        9000,
+        0.92
+      ],
+      [
+        10500,
+        0.9
+      ],
+      [
+        12000,
+        0.96
+      ],
+      [
+        13500,
+        0.87
+      ],
+      [
+        15000,
+        0.96
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T4_seed0.npz",
+    "config": {
+      "name": "T4",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.0,
+      "minimax_prob": 0.3,
+      "minimax_noise": 0.0,
+      "use_symmetry": true,
+      "use_double_dqn": true,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T4",
+    "seed": 1,
+    "episodes": 15000,
+    "train_seconds": 444.84,
+    "updates": 29792,
+    "agent_steps": 119179,
+    "pool_size": 6,
+    "final_val_vs_random": 0.78,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.65
+      ],
+      [
+        3000,
+        0.58
+      ],
+      [
+        4500,
+        0.84
+      ],
+      [
+        6000,
+        0.77
+      ],
+      [
+        7500,
+        0.76
+      ],
+      [
+        9000,
+        0.76
+      ],
+      [
+        10500,
+        0.86
+      ],
+      [
+        12000,
+        0.79
+      ],
+      [
+        13500,
+        0.85
+      ],
+      [
+        15000,
+        0.78
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T4_seed1.npz",
+    "config": {
+      "name": "T4",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.0,
+      "minimax_prob": 0.3,
+      "minimax_noise": 0.0,
+      "use_symmetry": true,
+      "use_double_dqn": true,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T4",
+    "seed": 2,
+    "episodes": 15000,
+    "train_seconds": 395.26,
+    "updates": 30056,
+    "agent_steps": 120235,
+    "pool_size": 5,
+    "final_val_vs_random": 0.81,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.725
+      ],
+      [
+        3000,
+        0.8
+      ],
+      [
+        4500,
+        0.83
+      ],
+      [
+        6000,
+        0.73
+      ],
+      [
+        7500,
+        0.76
+      ],
+      [
+        9000,
+        0.81
+      ],
+      [
+        10500,
+        0.78
+      ],
+      [
+        12000,
+        0.81
+      ],
+      [
+        13500,
+        0.8
+      ],
+      [
+        15000,
+        0.81
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T4_seed2.npz",
+    "config": {
+      "name": "T4",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.0,
+      "minimax_prob": 0.3,
+      "minimax_noise": 0.0,
+      "use_symmetry": true,
+      "use_double_dqn": true,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.0
+    }
+  },
+  {
+    "regime": "T5",
+    "seed": 0,
+    "episodes": 15000,
+    "train_seconds": 470.54,
+    "updates": 28136,
+    "agent_steps": 112553,
+    "pool_size": 8,
+    "final_val_vs_random": 0.92,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.83
+      ],
+      [
+        3000,
+        0.76
+      ],
+      [
+        4500,
+        0.93
+      ],
+      [
+        6000,
+        0.82
+      ],
+      [
+        7500,
+        0.87
+      ],
+      [
+        9000,
+        0.85
+      ],
+      [
+        10500,
+        0.89
+      ],
+      [
+        12000,
+        0.88
+      ],
+      [
+        13500,
+        0.95
+      ],
+      [
+        15000,
+        0.92
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T5_seed0.npz",
+    "config": {
+      "name": "T5",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.2,
+      "minimax_prob": 0.1,
+      "minimax_noise": 0.1,
+      "use_symmetry": true,
+      "use_double_dqn": true,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.25
+    }
+  },
+  {
+    "regime": "T5",
+    "seed": 1,
+    "episodes": 15000,
+    "train_seconds": 425.87,
+    "updates": 29142,
+    "agent_steps": 116577,
+    "pool_size": 8,
+    "final_val_vs_random": 0.88,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.79
+      ],
+      [
+        3000,
+        0.86
+      ],
+      [
+        4500,
+        0.83
+      ],
+      [
+        6000,
+        0.9
+      ],
+      [
+        7500,
+        0.92
+      ],
+      [
+        9000,
+        0.75
+      ],
+      [
+        10500,
+        0.98
+      ],
+      [
+        12000,
+        0.97
+      ],
+      [
+        13500,
+        0.88
+      ],
+      [
+        15000,
+        0.88
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T5_seed1.npz",
+    "config": {
+      "name": "T5",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.2,
+      "minimax_prob": 0.1,
+      "minimax_noise": 0.1,
+      "use_symmetry": true,
+      "use_double_dqn": true,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.25
+    }
+  },
+  {
+    "regime": "T5",
+    "seed": 2,
+    "episodes": 15000,
+    "train_seconds": 384.48,
+    "updates": 29426,
+    "agent_steps": 117715,
+    "pool_size": 7,
+    "final_val_vs_random": 0.905,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.77
+      ],
+      [
+        3000,
+        0.84
+      ],
+      [
+        4500,
+        0.84
+      ],
+      [
+        6000,
+        0.835
+      ],
+      [
+        7500,
+        0.84
+      ],
+      [
+        9000,
+        0.9
+      ],
+      [
+        10500,
+        0.84
+      ],
+      [
+        12000,
+        0.9
+      ],
+      [
+        13500,
+        0.93
+      ],
+      [
+        15000,
+        0.905
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T5_seed2.npz",
+    "config": {
+      "name": "T5",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.2,
+      "minimax_prob": 0.1,
+      "minimax_noise": 0.1,
+      "use_symmetry": true,
+      "use_double_dqn": true,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.25
+    }
+  },
+  {
+    "regime": "T6",
+    "seed": 0,
+    "episodes": 15000,
+    "train_seconds": 374.13,
+    "updates": 23327,
+    "agent_steps": 93318,
+    "pool_size": 8,
+    "final_val_vs_random": 0.99,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.82
+      ],
+      [
+        3000,
+        0.83
+      ],
+      [
+        4500,
+        0.95
+      ],
+      [
+        6000,
+        0.92
+      ],
+      [
+        7500,
+        0.95
+      ],
+      [
+        9000,
+        0.92
+      ],
+      [
+        10500,
+        0.94
+      ],
+      [
+        12000,
+        0.895
+      ],
+      [
+        13500,
+        0.96
+      ],
+      [
+        15000,
+        0.99
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T6_seed0.npz",
+    "config": {
+      "name": "T6",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.2,
+      "minimax_prob": 0.1,
+      "minimax_noise": 0.1,
+      "use_symmetry": true,
+      "use_double_dqn": true,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.5
+    }
+  },
+  {
+    "regime": "T6",
+    "seed": 1,
+    "episodes": 15000,
+    "train_seconds": 325.15,
+    "updates": 24389,
+    "agent_steps": 97565,
+    "pool_size": 7,
+    "final_val_vs_random": 0.945,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.55
+      ],
+      [
+        3000,
+        0.85
+      ],
+      [
+        4500,
+        0.85
+      ],
+      [
+        6000,
+        0.89
+      ],
+      [
+        7500,
+        0.91
+      ],
+      [
+        9000,
+        0.97
+      ],
+      [
+        10500,
+        0.93
+      ],
+      [
+        12000,
+        0.92
+      ],
+      [
+        13500,
+        0.96
+      ],
+      [
+        15000,
+        0.945
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T6_seed1.npz",
+    "config": {
+      "name": "T6",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.2,
+      "minimax_prob": 0.1,
+      "minimax_noise": 0.1,
+      "use_symmetry": true,
+      "use_double_dqn": true,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.5
+    }
+  },
+  {
+    "regime": "T6",
+    "seed": 2,
+    "episodes": 15000,
+    "train_seconds": 308.09,
+    "updates": 24032,
+    "agent_steps": 96137,
+    "pool_size": 9,
+    "final_val_vs_random": 0.96,
+    "class_a_misses_train": 0,
+    "curve": [
+      [
+        1500,
+        0.725
+      ],
+      [
+        3000,
+        0.85
+      ],
+      [
+        4500,
+        0.91
+      ],
+      [
+        6000,
+        0.94
+      ],
+      [
+        7500,
+        0.93
+      ],
+      [
+        9000,
+        0.92
+      ],
+      [
+        10500,
+        0.97
+      ],
+      [
+        12000,
+        0.97
+      ],
+      [
+        13500,
+        0.92
+      ],
+      [
+        15000,
+        0.96
+      ]
+    ],
+    "checkpoint": "results/checkpoints/T6_seed2.npz",
+    "config": {
+      "name": "T6",
+      "pool_prob": 0.4,
+      "latest_prob": 0.3,
+      "random_prob": 0.2,
+      "minimax_prob": 0.1,
+      "minimax_noise": 0.1,
+      "use_symmetry": true,
+      "use_double_dqn": true,
+      "use_pool": true,
+      "class_a_penalty": 0.0,
+      "class_a_oversample": 1,
+      "win_immediate_bonus": 0.0,
+      "threat_prob": 0.5
+    }
+  }
+]
