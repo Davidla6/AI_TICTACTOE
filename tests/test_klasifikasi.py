@@ -1,11 +1,11 @@
-"""Uji klasifikasi pola kekalahan. Jalankan: python -m unittest test_klasifikasi -v"""
+"""Uji klasifikasi pola kekalahan. Jalankan: python -m unittest tests.test_klasifikasi -v"""
 
 import unittest
 
 import numpy as np
 
-import evaluate_tournament as ev
-from tictactoe_env import classify_threat_state
+from evaluation import evaluate_tournament as ev
+from core.tictactoe_env import classify_threat_state
 
 AGEN, LAWAN = 1, -1
 

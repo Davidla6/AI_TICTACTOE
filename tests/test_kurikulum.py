@@ -1,12 +1,12 @@
-"""Uji kurikulum ancaman T5/T6. Jalankan: python -m unittest test_kurikulum -v"""
+"""Uji kurikulum ancaman T5/T6. Jalankan: python -m unittest tests.test_kurikulum -v"""
 
 import unittest
 from dataclasses import replace
 
 import numpy as np
 
-from tictactoe_env import TicTacToe6x6, immediate_winning_moves, synthetic_threat_board
-from train_ablation import REGIMES
+from core.tictactoe_env import TicTacToe6x6, immediate_winning_moves, synthetic_threat_board
+from training.train_ablation import REGIMES
 
 
 class TestPosisiSintetis(unittest.TestCase):

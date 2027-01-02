@@ -2,7 +2,7 @@
 Penghubung Python ke tictactoe_c.c lewat ctypes.
 
 Kompilasi (butuh gcc di PATH, cukup sekali dan setiap kali tictactoe_c.c berubah):
-  python c_backend.py
+  python -m core.c_backend
 
 Jika library belum dikompilasi, `lib` bernilai None dan tictactoe_env.py memakai
 versi Python yang hasilnya sama tetapi jauh lebih lambat.
@@ -33,7 +33,7 @@ def _load() -> Optional[ctypes.CDLL]:
     try:
         lib = ctypes.CDLL(LIBRARY)
         if lib.api_version() != API_VERSION:
-            raise OSError("versi library tidak cocok, jalankan: python c_backend.py")
+            raise OSError("versi library tidak cocok, jalankan: python -m core.c_backend")
         lib.minimax_best_move.argtypes = [
             board_t, ctypes.c_int8, ctypes.c_int, ctypes.c_int, ctypes.POINTER(ctypes.c_longlong)
         ]
@@ -55,7 +55,7 @@ lib = None if __name__ == "__main__" else _load()
 
 
 def backend_name() -> str:
-    return "C" if lib is not None else "Python (lambat; kompilasi dengan: python c_backend.py)"
+    return "C" if lib is not None else "Python (lambat; kompilasi dengan: python -m core.c_backend)"
 
 
 def build() -> None:

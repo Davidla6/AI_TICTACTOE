@@ -16,7 +16,7 @@ import ctypes
 import numpy as np
 from typing import List, Optional, Tuple
 
-import c_backend
+from core import c_backend
 
 BOARD_SIZE = 6
 WIN_K = 4

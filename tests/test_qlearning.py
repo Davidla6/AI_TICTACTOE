@@ -1,10 +1,10 @@
-"""Uji Q-learning tabular. Jalankan: python -m unittest test_qlearning -v"""
+"""Uji Q-learning tabular. Jalankan: python -m unittest tests.test_qlearning -v"""
 
 import random
 import unittest
 
-import qlearning_tabular as ql
-from tictactoe_env import WINDOWS_54
+from training import qlearning_tabular as ql
+from core.tictactoe_env import WINDOWS_54
 
 
 def nilai_penuh(game, board, player, memo):

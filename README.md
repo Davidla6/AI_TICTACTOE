@@ -12,16 +12,22 @@ Kode ini mencakup seluruh revisi dari dosen pengampu (Progres 3 → Final Proyek
 
 ## 1. Struktur Folder
 
-Pastikan seluruh file berikut berada dalam satu folder yang sama:
+Jalankan semua perintah dari folder utama proyek (folder yang berisi `README.md`):
 
 | File | Fungsi | 
 | ----- | ----- | 
-| `tictactoe_env.py` | Environment 6×6 (k=4), 54 jendela kemenangan, augmentasi simetri 8 arah (D4), Minimax alpha-beta (*center-first*, maks kedalaman 4), lapisan taktis 1/2 langkah, dan klasifikasi kekalahan (`A`, `B1`, `B2`). | 
-| `dqn_numpy.py` | Model CNN-DQN NumPy (`Conv 3×3 (16) → ReLU → FC 128 → ReLU → FC 36`, tepat **78.804 parameter**), Adam, Huber loss, replay buffer `50.000`, Double DQN, dan uji gradien numerik. | 
-| `train_ablation.py` | Pelatihan multi-seed dan eksperimen ablasi T3/T4/T4_fixA dengan *opponent pool*. | 
-| `evaluate_tournament.py` | Evaluasi turnamen multi-seed (set pembuka tetap, Wilson CI 95%), benchmark waktu keputusan (ms), dan tabel klasifikasi kekalahan (`A`, `B1`, `B2`, `b_avoidable`). | 
+| `core/tictactoe_env.py` | Environment 6×6 (k=4), 54 jendela kemenangan, augmentasi simetri 8 arah (D4), Minimax alpha-beta (*center-first*, maks kedalaman 4), lapisan taktis 1/2 langkah, dan klasifikasi kekalahan (`A`, `B1`, `B2`). | 
+| `core/dqn_numpy.py` | Model CNN-DQN NumPy (`Conv 3×3 (16) → ReLU → FC 128 → ReLU → FC 36`, tepat **78.804 parameter**), Adam, Huber loss, replay buffer `50.000`, Double DQN, dan uji gradien numerik. | 
+| `training/train_ablation.py` | Pelatihan multi-seed dan eksperimen ablasi T3/T4/T4_fixA dengan *opponent pool*. | 
+| `evaluation/evaluate_tournament.py` | Evaluasi turnamen multi-seed (set pembuka tetap, Wilson CI 95%), benchmark waktu keputusan (ms), dan tabel klasifikasi kekalahan (`A`, `B1`, `B2`, `b_avoidable`). | 
 | `play_game.py` | Game GUI interaktif berbasis `tkinter` untuk bermain langsung melawan Random, Minimax (`MM1–MM4`), atau model DQN hasil training. | 
-| `tictactoe_c.c` | Implementasi C opsional untuk akselerasi Minimax (tidak wajib dipakai oleh skrip Python). | 
+| `core/tictactoe_c.c`, `core/c_backend.py` | Minimax dan cek taktis versi C beserta penghubungnya ke Python. Tanpa kompilasi, program memakai versi Python yang lebih lambat. | 
+| `training/qlearning_tabular.py` | Q-learning tabular 3×3 dan 4×4. | 
+| `evaluation/evaluate_blocking.py` | Kemampuan memblokir ancaman langsung. | 
+| `evaluation/benchmark_minimax.py` | Urutan langkah Minimax, baseline Minimax, dan waktu keputusan. | 
+| `tests/` | Uji otomatis: `python -m unittest` (sekitar 2 menit). | 
+| `results/` | `checkpoints/` (model), `tables/` (CSV hasil), `play_history.csv`. | 
+| `docs/` | Laporan proyek. | 
 
 ## 2. Prasyarat & Instalasi
 
@@ -63,7 +69,7 @@ Di VS Code, cukup buka menu **File → Open Folder...** lalu pilih folder proyek
 Jalankan uji arsitektur dan gradien numerik CNN-DQN:
 
 ```
-python dqn_numpy.py
+python -m core.dqn_numpy
 
 ```
 
@@ -78,8 +84,8 @@ Output yang diharapkan:
 Jalankan ini terlebih dahulu untuk memastikan seluruh alur berjalan normal (hanya beberapa detik):
 
 ```
-python train_ablation.py --regimes T3 T4 T4_fixA --episodes 100 --seeds 0 --quick --out-dir results_test/checkpoints
-python evaluate_tournament.py --ckpt-dir results_test/checkpoints --regimes T3 T4 T4_fixA --modes pure taktis1 taktis2 --opponents random mm1 --seeds 0 --openings 10 --out-csv results_test/summary.csv
+python -m training.train_ablation --regimes T3 T4 T4_fixA --episodes 100 --seeds 0 --quick --out-dir results_test/checkpoints
+python -m evaluation.evaluate_tournament --ckpt-dir results_test/checkpoints --regimes T3 T4 T4_fixA --modes pure taktis1 taktis2 --opponents random mm1 --seeds 0 --openings 10 --out-csv results_test/summary.csv
 
 ```
 
@@ -88,7 +94,7 @@ python evaluate_tournament.py --ckpt-dir results_test/checkpoints --regimes T3 T
 ### Opsi A — Berurutan dalam satu terminal
 
 ```
-python train_ablation.py --regimes T3 T3+sym T3+ddqn T3+mm30 T4 T4_fixA --episodes 15000 --seeds 0 1 2 --out-dir results/checkpoints
+python -m training.train_ablation --regimes T3 T3+sym T3+ddqn T3+mm30 T4 T4_fixA --episodes 15000 --seeds 0 1 2 --out-dir results/checkpoints
 
 ```
 
@@ -99,12 +105,12 @@ Estimasi waktu di Python murni: sekitar **4–5 menit per 1 run** (\~75–90 men
 Buka beberapa tab terminal di VS Code (ikon `+`), lalu jalankan masing-masing di tab berbeda:
 
 ```
-python train_ablation.py --regimes T3 --seeds 0 1 2 --episodes 15000 --out-dir results/T3
-python train_ablation.py --regimes T3+sym --seeds 0 1 2 --episodes 15000 --out-dir results/T3_sym
-python train_ablation.py --regimes T3+ddqn --seeds 0 1 2 --episodes 15000 --out-dir results/T3_ddqn
-python train_ablation.py --regimes T3+mm30 --seeds 0 1 2 --episodes 15000 --out-dir results/T3_mm30
-python train_ablation.py --regimes T4 --seeds 0 1 2 --episodes 15000 --out-dir results/T4
-python train_ablation.py --regimes T4_fixA --seeds 0 1 2 --episodes 15000 --out-dir results/T4_fixA
+python -m training.train_ablation --regimes T3 --seeds 0 1 2 --episodes 15000 --out-dir results/T3
+python -m training.train_ablation --regimes T3+sym --seeds 0 1 2 --episodes 15000 --out-dir results/T3_sym
+python -m training.train_ablation --regimes T3+ddqn --seeds 0 1 2 --episodes 15000 --out-dir results/T3_ddqn
+python -m training.train_ablation --regimes T3+mm30 --seeds 0 1 2 --episodes 15000 --out-dir results/T3_mm30
+python -m training.train_ablation --regimes T4 --seeds 0 1 2 --episodes 15000 --out-dir results/T4
+python -m training.train_ablation --regimes T4_fixA --seeds 0 1 2 --episodes 15000 --out-dir results/T4_fixA
 
 ```
 
@@ -117,7 +123,7 @@ Memakai subfolder terpisah mencegah `train_summary.json` dan `learning_curves.cs
 Setelah file `.npz` terkumpul di `results/checkpoints/`, jalankan turnamen resmi (100 pembuka × 2 sisi = 200 pertandingan/lawan/seed, atau **600 pertandingan total** untuk 3 seed):
 
 ```
-python evaluate_tournament.py --ckpt-dir results/checkpoints --regimes T3 T3+sym T3+ddqn T3+mm30 T4 T4_fixA --modes pure taktis1 taktis2 --opponents random mm1 mm2 mm3 mm4 --seeds 0 1 2 --openings 100 --out-csv results/tournament_summary.csv
+python -m evaluation.evaluate_tournament --ckpt-dir results/checkpoints --regimes T3 T3+sym T3+ddqn T3+mm30 T4 T4_fixA --modes pure taktis1 taktis2 --opponents random mm1 mm2 mm3 mm4 --seeds 0 1 2 --openings 100 --out-csv results/tables/tournament_summary.csv
 
 ```
 
@@ -143,7 +149,7 @@ python play_game.py
 | `results/checkpoints/*.npz` | Bobot model DQN hasil training (dipakai evaluasi & `play_game.py`). | 
 | `results/checkpoints/train_summary.json` | Waktu latih, jumlah update, ukuran *opponent pool*, dan skor validasi akhir. | 
 | `results/checkpoints/learning_curves.csv` | Data kurva belajar (`episode` vs `val_vs_random`) per rezim & seed. | 
-| `results/tournament_summary.csv` | Skor turnamen `M/S/K`, Wilson CI 95%, simpangan baku antar-seed, `avg_ms`, `loss_A`, `loss_B1`, `loss_B2`, dan `b_avoidable`. | 
+| `results/tables/tournament_summary.csv` | Skor turnamen `M/S/K`, Wilson CI 95%, simpangan baku antar-seed, `avg_ms`, `loss_A`, `loss_B1`, `loss_B2`, dan `b_avoidable`. | 
 | `results_test/` | Output sementara uji cepat (*smoke test*), aman dihapus. | 
 
 ## 9. Pemecahan Masalah Umum
@@ -158,6 +164,4 @@ python play_game.py
 
 * **Opsional kompilasi C (jika MinGW/GCC terpasang)**:
 
-  * Windows: `gcc -O3 -shared tictactoe_c.c -o libtictactoe.dll`
-
-  * Linux/macOS: `gcc -O3 -shared -fPIC tictactoe_c.c -o libtictactoe.so`
+  * Semua OS: `python -m core.c_backend`

@@ -10,8 +10,8 @@ State = papan dari sudut pandang pemain yang melangkah (1 = milik sendiri, -1 = 
 Reward: +1 menang, -1 kalah, 0 seri atau langkah antara.
 
 Jalankan:
-  python qlearning_tabular.py
-Hasil: results/qlearning_summary.csv, qlearning_curve.csv, state_growth_6x6.csv
+  python -m training.qlearning_tabular
+Hasil: results/tables/qlearning_summary.csv, qlearning_curve.csv, state_growth_6x6.csv
 """
 
 from __future__ import annotations
@@ -305,7 +305,7 @@ def main() -> None:
     parser.add_argument("--episodes-4x4", type=int, default=60_000)
     parser.add_argument("--eval-games", type=int, default=1000)
     parser.add_argument("--growth-games", type=int, default=20_000)
-    parser.add_argument("--out-dir", type=str, default="results")
+    parser.add_argument("--out-dir", type=str, default="results/tables")
     args = parser.parse_args()
     os.makedirs(args.out_dir, exist_ok=True)
 

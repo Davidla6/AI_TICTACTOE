@@ -21,8 +21,8 @@ Skrip pelatihan dan eksperimen ablasi T4 (menjawab revisi dosen Progres 3):
      murni saat bermain.
 
 Contoh penggunaan:
-  python train_ablation.py --regimes T3 T3+sym T3+ddqn T3+mm30 T4 T4_fixA --episodes 15000 --seeds 0 1 2
-  python train_ablation.py --regimes T3 T4 T4_fixA --episodes 200 --seeds 0 --quick
+  python -m training.train_ablation --regimes T3 T3+sym T3+ddqn T3+mm30 T4 T4_fixA --episodes 15000 --seeds 0 1 2
+  python -m training.train_ablation --regimes T3 T4 T4_fixA --episodes 200 --seeds 0 --quick
 """
 
 from __future__ import annotations
@@ -36,9 +36,9 @@ from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 
-from c_backend import backend_name
-from dqn_numpy import ConvDQNNumPy, ReplayBuffer, compute_dqn_targets
-from tictactoe_env import (
+from core.c_backend import backend_name
+from core.dqn_numpy import ConvDQNNumPy, ReplayBuffer, compute_dqn_targets
+from core.tictactoe_env import (
     MinimaxAlphaBeta,
     NUM_ACTIONS,
     TicTacToe6x6,

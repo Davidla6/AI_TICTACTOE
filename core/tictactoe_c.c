@@ -1,7 +1,7 @@
 /*
  * Implementasi C (dipanggil lewat c_backend.py) untuk akselerasi Environment Tic-Tac-Toe 6x6 (k=4)
  * dan Minimax Alpha-Beta (urutan tengah dulu, 54 jendela 4 petak).
- * Kompilasi: python c_backend.py, atau manual (Linux/macOS/MinGW Windows):
+ * Kompilasi: python -m core.c_backend, atau manual (Linux/macOS/MinGW Windows):
  *   gcc -O3 -shared -fPIC tictactoe_c.c -o libtictactoe.so
  */
 

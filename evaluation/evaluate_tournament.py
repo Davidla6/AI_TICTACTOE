@@ -6,7 +6,7 @@ serta analisis pola kekalahan (Kelas A, B1, B2) dan perbandingan mode:
   - taktis2 : DQN + aturan taktis 2 langkah (+ hindari ancaman ganda Kelas B)
 
 Contoh penggunaan:
-  python evaluate_tournament.py --ckpt-dir results/checkpoints \
+  python -m evaluation.evaluate_tournament --ckpt-dir results/checkpoints \
     --regimes T3 T3+sym T3+ddqn T3+mm30 T4 T4_fixA \
     --modes pure taktis1 taktis2 \
     --opponents random mm1 mm2 mm3 mm4 \
@@ -23,9 +23,9 @@ from typing import Dict, List, Tuple
 
 import numpy as np
 
-from c_backend import backend_name
-from dqn_numpy import ConvDQNNumPy
-from tictactoe_env import (
+from core.c_backend import backend_name
+from core.dqn_numpy import ConvDQNNumPy
+from core.tictactoe_env import (
     MinimaxAlphaBeta,
     TicTacToe6x6,
     apply_tactical_overlay,
@@ -179,7 +179,7 @@ def main() -> None:
     parser.add_argument("--opponents", nargs="+", default=["random", "mm1", "mm2", "mm3", "mm4"])
     parser.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     parser.add_argument("--openings", type=int, default=100)
-    parser.add_argument("--out-csv", type=str, default="results/tournament_summary.csv")
+    parser.add_argument("--out-csv", type=str, default="results/tables/tournament_summary.csv")
     args = parser.parse_args()
     print(f"Backend Minimax/taktis: {backend_name()}")
 

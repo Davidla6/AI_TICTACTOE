@@ -6,8 +6,8 @@ tidak bisa menang langsung. Gagal = agen tidak mengisi petak itu. Diukur pada
 pertandingan melawan MM1-MM4 (pembuka sama dengan turnamen) dan pada posisi sintetis.
 
 Jalankan:
-  python evaluate_blocking.py --regimes T3 T4 T5 T6
-Hasil: results/table_3_13.csv
+  python -m evaluation.evaluate_blocking --regimes T3 T4 T5 T6
+Hasil: results/tables/table_3_13.csv
 """
 
 from __future__ import annotations
@@ -18,9 +18,9 @@ from typing import List, Tuple
 
 import numpy as np
 
-from c_backend import backend_name
-from dqn_numpy import ConvDQNNumPy
-from tictactoe_env import (
+from core.c_backend import backend_name
+from core.dqn_numpy import ConvDQNNumPy
+from core.tictactoe_env import (
     MinimaxAlphaBeta,
     TicTacToe6x6,
     apply_tactical_overlay,
@@ -79,7 +79,7 @@ def main() -> None:
     parser.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     parser.add_argument("--openings", type=int, default=100)
     parser.add_argument("--synthetic", type=int, default=2000)
-    parser.add_argument("--out-csv", type=str, default="results/table_3_13.csv")
+    parser.add_argument("--out-csv", type=str, default="results/tables/table_3_13.csv")
     args = parser.parse_args()
     print(f"Backend Minimax/taktis: {backend_name()}")
 

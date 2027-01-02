@@ -1,12 +1,12 @@
-"""Uji bahwa versi C dan Python identik. Jalankan: python -m unittest test_c_backend -v"""
+"""Uji bahwa versi C dan Python identik. Jalankan: python -m unittest tests.test_c_backend -v"""
 
 import unittest
 from unittest import mock
 
 import numpy as np
 
-import c_backend
-import tictactoe_env as env
+from core import c_backend
+from core import tictactoe_env as env
 
 
 def posisi_acak(jumlah: int, seed: int = 0):
@@ -24,7 +24,7 @@ def posisi_acak(jumlah: int, seed: int = 0):
     return hasil
 
 
-@unittest.skipIf(c_backend.lib is None, "library C belum dikompilasi: python c_backend.py")
+@unittest.skipIf(c_backend.lib is None, "library C belum dikompilasi: python -m core.c_backend")
 class TestCSamaDenganPython(unittest.TestCase):
     def bandingkan(self, fungsi, papan):
         for b in papan:

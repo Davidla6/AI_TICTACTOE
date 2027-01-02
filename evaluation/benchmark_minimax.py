@@ -5,9 +5,9 @@ Pengukuran Minimax dan waktu keputusan untuk laporan:
   3.8  waktu keputusan semua agen pada posisi dari pertandingan sungguhan
 
 Jalankan:
-  python benchmark_minimax.py
-  python benchmark_minimax.py --tables 3.2
-Hasil: results/table_3_2.csv, table_3_7.csv, table_3_8.csv
+  python -m evaluation.benchmark_minimax
+  python -m evaluation.benchmark_minimax --tables 3.2
+Hasil: results/tables/table_3_2.csv, table_3_7.csv, table_3_8.csv
 """
 
 from __future__ import annotations
@@ -19,10 +19,10 @@ from typing import Callable, List, Tuple
 
 import numpy as np
 
-from c_backend import backend_name
-from dqn_numpy import ConvDQNNumPy
-from evaluate_tournament import wilson_ci_95
-from tictactoe_env import (
+from core.c_backend import backend_name
+from core.dqn_numpy import ConvDQNNumPy
+from evaluation.evaluate_tournament import wilson_ci_95
+from core.tictactoe_env import (
     MinimaxAlphaBeta,
     TicTacToe6x6,
     WINDOWS_54,
@@ -183,7 +183,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Tabel 3.2, 3.7, dan 3.8 laporan")
     parser.add_argument("--tables", nargs="+", default=["3.2", "3.7", "3.8"], choices=["3.2", "3.7", "3.8"])
     parser.add_argument("--ckpt", type=str, default="results/checkpoints/T6_seed0.npz")
-    parser.add_argument("--out-dir", type=str, default="results")
+    parser.add_argument("--out-dir", type=str, default="results/tables")
     args = parser.parse_args()
     print(f"Backend Minimax/taktis: {backend_name()}")
     os.makedirs(args.out_dir, exist_ok=True)
