@@ -22,6 +22,8 @@ _DIR = os.path.dirname(os.path.abspath(__file__))
 SOURCE = os.path.join(_DIR, "tictactoe_c.c")
 LIBRARY = os.path.join(_DIR, "libtictactoe.dll" if os.name == "nt" else "libtictactoe.so")
 
+API_VERSION = 1  # harus sama dengan api_version() di tictactoe_c.c
+
 
 def _load() -> Optional[ctypes.CDLL]:
     if not os.path.exists(LIBRARY):
@@ -30,6 +32,8 @@ def _load() -> Optional[ctypes.CDLL]:
     moves_t = np.ctypeslib.ndpointer(dtype=np.int32, ndim=1, shape=(36,), flags="C_CONTIGUOUS")
     try:
         lib = ctypes.CDLL(LIBRARY)
+        if lib.api_version() != API_VERSION:
+            raise OSError("versi library tidak cocok, jalankan: python c_backend.py")
         lib.minimax_best_move.argtypes = [
             board_t, ctypes.c_int8, ctypes.c_int, ctypes.c_int, ctypes.POINTER(ctypes.c_longlong)
         ]
@@ -46,7 +50,8 @@ def _load() -> Optional[ctypes.CDLL]:
     return lib
 
 
-lib = _load()
+# Saat mengompilasi, jangan muat DLL lama: Windows mengunci DLL yang sedang dipakai
+lib = None if __name__ == "__main__" else _load()
 
 
 def backend_name() -> str:
@@ -67,10 +72,4 @@ def build() -> None:
 
 
 if __name__ == "__main__":
-    # Di Windows DLL yang sedang dimuat tidak bisa ditimpa, jadi lepaskan dulu.
-    if lib is not None and os.name == "nt":
-        import _ctypes
-
-        _ctypes.FreeLibrary(lib._handle)
-        lib = None
     build()

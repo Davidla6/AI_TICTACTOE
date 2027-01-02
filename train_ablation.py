@@ -253,6 +253,7 @@ def train_one_run(
     curve: List[Tuple[int, float]] = []
 
     t0 = time.perf_counter()
+    eval_sec = 0.0  # evaluasi berkala tidak dihitung sebagai waktu latih
 
     for ep in range(1, episodes + 1):
         first_player = 1 if (ep % 2 == 1) else -1
@@ -381,6 +382,7 @@ def train_one_run(
             latest_copy.copy_from(online)
 
         if ep % eval_every == 0 or ep == episodes:
+            t_eval = time.perf_counter()
             val_score = eval_vs_random(online, val_openings, rng_seed=999, tactical_mode="pure")
             curve.append((ep, val_score))
 
@@ -396,8 +398,9 @@ def train_one_run(
                 f"val_vs_rand={val_score:.3f} pool={len(pool)} upd={updates} "
                 f"classA_miss={class_a_misses}"
             )
+            eval_sec += time.perf_counter() - t_eval
 
-    train_sec = time.perf_counter() - t0
+    train_sec = time.perf_counter() - t0 - eval_sec
     os.makedirs(out_dir, exist_ok=True)
     ckpt_path = os.path.join(out_dir, f"{cfg.name}_seed{seed}.npz")
     np.savez(ckpt_path, **online.get_weights())

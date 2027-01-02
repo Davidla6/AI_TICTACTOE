@@ -76,6 +76,9 @@ static void init_tables(void) {
     initialized = 1;
 }
 
+/* Naikkan bersama API_VERSION di c_backend.py setiap kali tanda tangan fungsi berubah */
+int api_version(void) { return 1; }
+
 int check_winner(const int8_t *board, int8_t player) {
     init_tables();
     for (int w = 0; w < NUM_WIN; w++) {
