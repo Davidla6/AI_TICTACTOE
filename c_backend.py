@@ -31,7 +31,7 @@ def _load() -> Optional[ctypes.CDLL]:
     try:
         lib = ctypes.CDLL(LIBRARY)
         lib.minimax_best_move.argtypes = [
-            board_t, ctypes.c_int8, ctypes.c_int, ctypes.POINTER(ctypes.c_longlong)
+            board_t, ctypes.c_int8, ctypes.c_int, ctypes.c_int, ctypes.POINTER(ctypes.c_longlong)
         ]
         lib.minimax_best_move.restype = ctypes.c_int
         lib.evaluate_board_c.argtypes = [board_t, ctypes.c_int8]

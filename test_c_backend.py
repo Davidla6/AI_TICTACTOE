@@ -54,6 +54,15 @@ class TestCSamaDenganPython(unittest.TestCase):
             with self.subTest(depth=depth):
                 self.bandingkan(pilih, posisi_acak(jumlah, seed=depth))
 
+    def test_urutan_langkah(self):
+        for order in env.MinimaxAlphaBeta.ORDERS:
+            def pilih(b, pemain):
+                mm = env.MinimaxAlphaBeta(depth=3, order=order)
+                return mm.select_action(b, pemain), mm.last_nodes
+
+            with self.subTest(order=order):
+                self.bandingkan(pilih, posisi_acak(5, seed=7))
+
 
 if __name__ == "__main__":
     unittest.main()

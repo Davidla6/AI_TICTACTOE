@@ -276,13 +276,35 @@ def _check_win_at(board: np.ndarray, action: int, player: int) -> bool:
 
 
 class MinimaxAlphaBeta:
-    """Agen Minimax alpha-beta dengan urutan tengah dulu dan batas kedalaman."""
+    """
+    Agen Minimax alpha-beta dengan batas kedalaman. Urutan langkah (`order`):
+    'none' (indeks petak), 'center' (tengah dulu, konfigurasi final), 'eval' (urut nilai).
+    """
 
-    def __init__(self, depth: int = 2, noise: float = 0.0, seed: int = 0) -> None:
+    ORDERS = ("none", "center", "eval")
+
+    def __init__(
+        self, depth: int = 2, noise: float = 0.0, seed: int = 0, order: str = "center"
+    ) -> None:
+        self.order = self.ORDERS.index(order)
         self.depth = depth
         self.noise = noise
         self.rng = np.random.default_rng(seed)
         self.last_nodes = 0
+
+    def _ordered_moves(self, board: np.ndarray, turn: int) -> List[int]:
+        if self.order == 0:
+            return [a for a in range(NUM_ACTIONS) if board[a] == 0]
+        moves = [a for a in CENTER_FIRST_ORDER if board[a] == 0]
+        if self.order == 2:
+            keys = {}
+            for a in moves:
+                board[a] = turn
+                win = _check_win_at(board, a, turn)
+                keys[a] = TERMINAL_SCORE if win else evaluate_board(board, turn)
+                board[a] = 0
+            moves.sort(key=lambda a: -keys[a])
+        return moves
 
     def _alphabeta(
         self,
@@ -301,9 +323,7 @@ class MinimaxAlphaBeta:
         turn = root_player if maximizing else -root_player
         best = -10_000_000 if maximizing else 10_000_000
 
-        for a in CENTER_FIRST_ORDER:
-            if board[a] != 0:
-                continue
+        for a in self._ordered_moves(board, turn):
             board[a] = turn
             if _check_win_at(board, a, turn):
                 val = (
@@ -344,7 +364,9 @@ class MinimaxAlphaBeta:
         b = board.copy()
         if c_backend.lib is not None:
             nodes = ctypes.c_longlong(0)
-            action = c_backend.lib.minimax_best_move(b, player, self.depth, ctypes.byref(nodes))
+            action = c_backend.lib.minimax_best_move(
+                b, player, self.depth, self.order, ctypes.byref(nodes)
+            )
             self.last_nodes = nodes.value
             return action
 
@@ -354,7 +376,7 @@ class MinimaxAlphaBeta:
         alpha = -10_000_000
         beta = 10_000_000
 
-        for a in legal:
+        for a in self._ordered_moves(b, player):
             b[a] = player
             if _check_win_at(b, a, player):
                 val = TERMINAL_SCORE - 1

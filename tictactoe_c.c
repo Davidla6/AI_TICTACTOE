@@ -18,6 +18,8 @@ static int CENTER_ORDER[CELLS];
 static int CELL_WINDOWS[CELLS][16]; /* indeks jendela yang memuat tiap petak */
 static int CELL_WINDOW_COUNT[CELLS];
 static long long node_count = 0;
+/* Urutan langkah alpha-beta: 0 = tanpa urutan, 1 = tengah dulu, 2 = urut nilai evaluasi */
+static int order_mode = 1;
 static int initialized = 0;
 
 static void init_tables(void) {
@@ -156,6 +158,32 @@ int evaluate_board_c(const int8_t *board, int8_t player) {
     return score;
 }
 
+/* Isi `moves` dengan langkah legal menurut order_mode, kembalikan jumlahnya */
+static int ordered_moves(int8_t *board, int8_t turn, int *moves) {
+    int count = 0;
+    for (int i = 0; i < CELLS; i++) {
+        int a = order_mode == 0 ? i : CENTER_ORDER[i];
+        if (board[a] == 0) moves[count++] = a;
+    }
+    if (order_mode == 2) {
+        int keys[CELLS];
+        for (int i = 0; i < count; i++) {
+            int a = moves[i];
+            board[a] = turn;
+            int key = wins_at(board, a, turn) ? TERMINAL_VAL : evaluate_board_c(board, turn);
+            board[a] = 0;
+            int j = i; /* insertion sort stabil, nilai terbesar dulu */
+            for (; j > 0 && keys[j - 1] < key; j--) {
+                keys[j] = keys[j - 1];
+                moves[j] = moves[j - 1];
+            }
+            keys[j] = key;
+            moves[j] = a;
+        }
+    }
+    return count;
+}
+
 static int alphabeta(int8_t *board, int depth, int max_depth, int alpha, int beta,
                      int maximizing, int8_t root_player, int moves_played) {
     node_count++;
@@ -164,10 +192,11 @@ static int alphabeta(int8_t *board, int depth, int max_depth, int alpha, int bet
     }
     int8_t turn = maximizing ? root_player : (int8_t)(-root_player);
     int best = maximizing ? -10000000 : 10000000;
+    int moves[CELLS];
+    int count = ordered_moves(board, turn, moves);
 
-    for (int i = 0; i < CELLS; i++) {
-        int a = CENTER_ORDER[i];
-        if (board[a] != 0) continue;
+    for (int i = 0; i < count; i++) {
+        int a = moves[i];
         board[a] = turn;
         int val;
         if (wins_at(board, a, turn)) {
@@ -191,8 +220,9 @@ static int alphabeta(int8_t *board, int depth, int max_depth, int alpha, int bet
     return best;
 }
 
-int minimax_best_move(int8_t *board, int8_t player, int depth, long long *nodes) {
+int minimax_best_move(int8_t *board, int8_t player, int depth, int order, long long *nodes) {
     init_tables();
+    order_mode = order;
     node_count = 0;
     int moves_played = 0;
     for (int i = 0; i < CELLS; i++)
@@ -202,10 +232,11 @@ int minimax_best_move(int8_t *board, int8_t player, int depth, long long *nodes)
     int best_move = -1;
     int alpha = -10000000;
     int beta = 10000000;
+    int moves[CELLS];
+    int count = ordered_moves(board, player, moves);
 
-    for (int i = 0; i < CELLS; i++) {
-        int a = CENTER_ORDER[i];
-        if (board[a] != 0) continue;
+    for (int i = 0; i < count; i++) {
+        int a = moves[i];
         board[a] = player;
         int val;
         if (wins_at(board, a, player)) {
