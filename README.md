@@ -1,167 +1,142 @@
-# Tic-Tac-Toe 6×6 (k=4) — Proyek Akhir Kecerdasan Buatan (Revisi Progres 3)
+# Tic-Tac-Toe 6×6 (k = 4): Proyek Akhir Kecerdasan Buatan (Progres 4)
 
-Proyek ini membandingkan agen **Minimax Alpha-Beta** dan **Deep Q-Network (DQN) berbasis NumPy** pada permainan Tic-Tac-Toe papan **6×6** dengan syarat menang **4 berturut-turut** (`k = 4`, tepat 54 jendela kemenangan).
+Proyek ini membandingkan agen **Minimax alpha-beta**, **Q-learning tabular**, dan **Deep Q-Network (DQN)** dengan self-play pada Tic-Tac-Toe papan **6×6**, menang dengan **4 berturut-turut**. DQN ditulis dengan NumPy, tanpa PyTorch dan tanpa GPU. Q-learning tabular diuji pada papan 3×3 dan 4×4, karena jumlah state 6×6 terlalu besar untuk tabel.
 
-Kode ini mencakup seluruh revisi dari dosen pengampu (Progres 3 → Final Proyek):
+Laporan lengkap ada di folder `docs/`.
 
-1. **Eksperimen ablasi terpisah untuk komponen T4** (`T3+sym`, `T3+ddqn`, `T3+mm30`, `T4`, dan *leave-one-out* `T4-sym`, `T4-ddqn`, `T4-mm30`).
+## Hasil utama
 
-2. **Perbaikan regresi blokir 1 langkah / Kelas A** (`T4_fixA` dengan *reward shaping* dan *oversampling* transisi Kelas A).
+DQN murni, 15.000 episode, 3 seed, 600 pertandingan melawan Random dan 2.400 melawan Minimax kedalaman 1–4:
 
-3. **Perbandingan transparan DQN murni vs lapisan taktis** (`--modes pure taktis1 taktis2`) serta **demo bermain interaktif (`play_game.py`)**.
+| Agen | Skor vs Random (CI 95%) | Menang vs Minimax | Gagal blokir ancaman langsung |
+| --- | --- | --- | --- |
+| T3 (opponent pool) | 0,641 [0,602; 0,678] | 1 | 94,2% |
+| T4 (T3 + simetri + Double DQN + 30% Minimax) | 0,850 [0,819; 0,876] | 43 | 88,0% |
+| T5 (kurikulum ancaman, p = 0,25) | 0,912 [0,886; 0,932] | 28 | 62,4% |
+| **T6 (kurikulum ancaman, p = 0,5)** | **0,963 [0,945; 0,976]** | **168** | **51,6%** |
 
-## 1. Struktur Folder
+- Augmentasi simetri adalah komponen T4 yang paling berpengaruh.
+- T6 adalah agen DQN terbaik, tetapi masih kalah 2.228 dari 2.400 pertandingan (92,8%) melawan Minimax.
 
-Jalankan semua perintah dari folder utama proyek (folder yang berisi `README.md`):
-
-| File | Fungsi | 
-| ----- | ----- | 
-| `core/tictactoe_env.py` | Environment 6×6 (k=4), 54 jendela kemenangan, augmentasi simetri 8 arah (D4), Minimax alpha-beta (*center-first*, maks kedalaman 4), lapisan taktis 1/2 langkah, dan klasifikasi kekalahan (`A`, `B1`, `B2`). | 
-| `core/dqn_numpy.py` | Model CNN-DQN NumPy (`Conv 3×3 (16) → ReLU → FC 128 → ReLU → FC 36`, tepat **78.804 parameter**), Adam, Huber loss, replay buffer `50.000`, Double DQN, dan uji gradien numerik. | 
-| `training/train_ablation.py` | Pelatihan multi-seed dan eksperimen ablasi T3/T4/T4_fixA dengan *opponent pool*. | 
-| `evaluation/evaluate_tournament.py` | Evaluasi turnamen multi-seed (set pembuka tetap, Wilson CI 95%), benchmark waktu keputusan (ms), dan tabel klasifikasi kekalahan (`A`, `B1`, `B2`, `b_avoidable`). | 
-| `play_game.py` | Game GUI interaktif berbasis `tkinter` untuk bermain langsung melawan Random, Minimax (`MM1–MM4`), atau model DQN hasil training. | 
-| `core/tictactoe_c.c`, `core/c_backend.py` | Minimax dan cek taktis versi C beserta penghubungnya ke Python. Tanpa kompilasi, program memakai versi Python yang lebih lambat. | 
-| `training/qlearning_tabular.py` | Q-learning tabular 3×3 dan 4×4. | 
-| `evaluation/evaluate_blocking.py` | Kemampuan memblokir ancaman langsung. | 
-| `evaluation/benchmark_minimax.py` | Urutan langkah Minimax, baseline Minimax, dan waktu keputusan. | 
-| `tests/` | Uji otomatis: `python -m unittest` (sekitar 2 menit). | 
-| `results/` | `checkpoints/` (model), `tables/` (CSV hasil), `play_history.csv`. | 
-| `docs/` | Laporan proyek. | 
-
-## 2. Prasyarat & Instalasi
-
-### A. Pastikan Python sudah terpasang
-
-Buka terminal (PowerShell / Command Prompt / Terminal di VS Code), lalu cek versi Python:
+## 1. Struktur folder
 
 ```
-python --version
-
+├── play_game.py                    demo GUI
+├── core/
+│   ├── tictactoe_env.py            aturan 6×6, Minimax, lapisan taktis, klasifikasi kekalahan
+│   ├── dqn_numpy.py                jaringan DQN (78.804 parameter), Adam, replay buffer
+│   ├── c_backend.py                kompilasi dan pemuatan kode C
+│   └── tictactoe_c.c               Minimax dan cek taktis dalam C
+├── training/
+│   ├── train_ablation.py           pelatihan DQN untuk semua rezim
+│   └── qlearning_tabular.py        Q-learning tabular 3×3 dan 4×4
+├── evaluation/
+│   ├── evaluate_tournament.py      turnamen multi-seed dan pola kekalahan
+│   ├── evaluate_blocking.py        kemampuan memblokir ancaman langsung
+│   └── benchmark_minimax.py        urutan langkah, baseline Minimax, waktu keputusan
+├── tests/                          uji otomatis
+├── results/
+│   ├── checkpoints/                36 model dan catatan pelatihan
+│   └── tables/                     hasil evaluasi (CSV)
+└── docs/                           laporan
 ```
 
-Jika muncul pesan `python is not recognized`, coba:
+## 2. Instalasi
 
-```
-py --version
+Jalankan semua perintah dari **folder utama proyek** (folder yang berisi `README.md`).
 
-```
+1. Pasang Python 3.10 atau lebih baru. Di Windows, centang "Add python.exe to PATH" saat instalasi.
+2. Pasang NumPy:
 
-Jika belum terpasang, unduh **Python 3.10+** dari situs resmi Python dan centang **"Add python.exe to PATH"** saat instalasi. *(Untuk pengguna Windows, `tkinter` sudah otomatis ikut terpasang bersama Python.)*
+   ```
+   pip install numpy
+   ```
 
-### B. Install library yang dibutuhkana
+3. Kompilasi kode C (disarankan, butuh `gcc`):
 
-Proyek ini **tidak memerlukan PyTorch, TensorFlow, atau GPU**. Cukup install NumPy:
+   ```
+   python -m core.c_backend
+   ```
 
-```
-pip install numpy
+   Tanpa langkah ini program tetap berjalan dengan hasil yang sama, tetapi Minimax jauh lebih lambat. Ulangi setiap kali `tictactoe_c.c` berubah.
 
-```
+4. Pastikan semuanya berfungsi:
 
-*(Opsional: jika nanti ingin membuat grafik dari CSV dengan Python, bisa install `pip install matplotlib pandas`.)*
+   ```
+   python -m unittest
+   ```
 
-### C. Masuk ke folder proyek
+   Semua tes harus lulus. Jika kode C belum dikompilasi, tes perbandingan C dan Python dilewati.
 
-Di VS Code, cukup buka menu **File → Open Folder...** lalu pilih folder proyek (mis. `TICTACTOE`), kemudian buka terminal (**Terminal → New Terminal**).
-
-## 3. Verifikasi Awal
-
-Jalankan uji arsitektur dan gradien numerik CNN-DQN:
-
-```
-python -m core.dqn_numpy
-
-```
-
-Output yang diharapkan:
-
-* `Total parameter CNN-DQN: 78,804`
-
-* `Max relative gradient error` bernilai kecil (kisaran `1e-3` atau lebih kecil).
-
-## 4. Uji Cepat (Smoke Test)
-
-Jalankan ini terlebih dahulu untuk memastikan seluruh alur berjalan normal (hanya beberapa detik):
-
-```
-python -m training.train_ablation --regimes T3 T4 T4_fixA --episodes 100 --seeds 0 --quick --out-dir results_test/checkpoints
-python -m evaluation.evaluate_tournament --ckpt-dir results_test/checkpoints --regimes T3 T4 T4_fixA --modes pure taktis1 taktis2 --opponents random mm1 --seeds 0 --openings 10 --out-csv results_test/summary.csv
-
-```
-
-## 5. Menjalankan Eksperimen Penuh (15.000 Episode, 3 Seed)
-
-### Opsi A — Berurutan dalam satu terminal
-
-```
-python -m training.train_ablation --regimes T3 T3+sym T3+ddqn T3+mm30 T4 T4_fixA --episodes 15000 --seeds 0 1 2 --out-dir results/checkpoints
-
-```
-
-Estimasi waktu di Python murni: sekitar **4–5 menit per 1 run** (\~75–90 menit untuk 18 run). Log tercetak setiap `1.500` episode secara default (tambahkan `--eval-every 500` jika ingin melihat progres lebih sering).
-
-### Opsi B — Paralel di beberapa terminal (lebih cepat)
-
-Buka beberapa tab terminal di VS Code (ikon `+`), lalu jalankan masing-masing di tab berbeda:
-
-```
-python -m training.train_ablation --regimes T3 --seeds 0 1 2 --episodes 15000 --out-dir results/T3
-python -m training.train_ablation --regimes T3+sym --seeds 0 1 2 --episodes 15000 --out-dir results/T3_sym
-python -m training.train_ablation --regimes T3+ddqn --seeds 0 1 2 --episodes 15000 --out-dir results/T3_ddqn
-python -m training.train_ablation --regimes T3+mm30 --seeds 0 1 2 --episodes 15000 --out-dir results/T3_mm30
-python -m training.train_ablation --regimes T4 --seeds 0 1 2 --episodes 15000 --out-dir results/T4
-python -m training.train_ablation --regimes T4_fixA --seeds 0 1 2 --episodes 15000 --out-dir results/T4_fixA
-
-```
-
-Memakai subfolder terpisah mencegah `train_summary.json` dan `learning_curves.csv` saling menimpa. Setelah selesai, salin seluruh file `*.npz` dari subfolder tersebut ke `results/checkpoints/` sebelum menjalankan evaluasi.
-
-*(Opsional)* Jika ingin menjalankan ablasi *leave-one-out* juga, gunakan rezim: `T4-sym`, `T4-ddqn`, `T4-mm30`.
-
-## 6. Menjalankan Evaluasi Turnamen Multi-Seed
-
-Setelah file `.npz` terkumpul di `results/checkpoints/`, jalankan turnamen resmi (100 pembuka × 2 sisi = 200 pertandingan/lawan/seed, atau **600 pertandingan total** untuk 3 seed):
-
-```
-python -m evaluation.evaluate_tournament --ckpt-dir results/checkpoints --regimes T3 T3+sym T3+ddqn T3+mm30 T4 T4_fixA --modes pure taktis1 taktis2 --opponents random mm1 mm2 mm3 mm4 --seeds 0 1 2 --openings 100 --out-csv results/tables/tournament_summary.csv
-
-```
-
-## 7. Bermain Langsung (GUI Game)
-
-Untuk mencoba bermain Tic-Tac-Toe 6×6 melawan AI secara langsung:
+## 3. Bermain melawan AI
 
 ```
 python play_game.py
-
 ```
 
-* Pilih lawan: **Random**, **Minimax MM1–MM4**, atau model **DQN** (`*.npz` yang ditemukan di `results/checkpoints/`).
+- **Lawan:** Random, Minimax MM1–MM4, atau model DQN. Untuk DQN terbaik, pilih `DQN: T6_seed0`.
+- **Mode DQN:** `pure` (DQN murni), `taktis1` (menang atau blokir satu langkah), `taktis2` (ditambah menghindari ancaman ganda).
+- Hasil setiap permainan disimpan ke `results/play_history.csv`.
 
-* Pilih mode DQN: `pure`, `taktis1`, atau `taktis2`.
+## 4. Rezim pelatihan
 
-* Klik **Refresh** jika ada model `.npz` baru yang baru selesai dilatih.
+| Nama di kode | Nama di laporan | Isi |
+| --- | --- | --- |
+| `T1` | T1 | 100% lawan Random |
+| `T2` | T2 | 100% salinan terkini |
+| `T3` | T3 | 40% pool, 30% salinan, 20% Random, 10% Minimax kedalaman 1–2 |
+| `T3+sym` | A1 | T3 + augmentasi simetri |
+| `T3+ddqn` | A2 | T3 + Double DQN |
+| `T3+mm30` | A3 | T3 dengan komposisi lawan T4 (30% Minimax, tanpa Random) |
+| `T4-sym` | L1 | T4 tanpa augmentasi simetri |
+| `T4-ddqn` | L2 | T4 tanpa Double DQN |
+| `T4-mm30` | L3 | T4 dengan komposisi lawan T3 |
+| `T4` | T4 | T3 + ketiga komponen |
+| `T5` | T5 | L3 + kurikulum ancaman, p = 0,25 |
+| `T6` | T6 | L3 + kurikulum ancaman, p = 0,5 |
 
-## 8. Lokasi File Hasil
+`T4_fixA` (penalti reward dan pengulangan transisi Kelas A) juga tersedia di kode, tetapi tidak dilatih penuh dan tidak dipakai di laporan.
 
-| Lokasi | Isi | 
-| ----- | ----- | 
-| `results/checkpoints/*.npz` | Bobot model DQN hasil training (dipakai evaluasi & `play_game.py`). | 
-| `results/checkpoints/train_summary.json` | Waktu latih, jumlah update, ukuran *opponent pool*, dan skor validasi akhir. | 
-| `results/checkpoints/learning_curves.csv` | Data kurva belajar (`episode` vs `val_vs_random`) per rezim & seed. | 
-| `results/tables/tournament_summary.csv` | Skor turnamen `M/S/K`, Wilson CI 95%, simpangan baku antar-seed, `avg_ms`, `loss_A`, `loss_B1`, `loss_B2`, dan `b_avoidable`. | 
-| `results_test/` | Output sementara uji cepat (*smoke test*), aman dihapus. | 
+## 5. Mengulang eksperimen
 
-## 9. Pemecahan Masalah Umum
+Model hasil pelatihan sudah tersedia, jadi evaluasi bisa langsung dijalankan tanpa melatih ulang.
 
-* **`python` tidak dikenali**: ganti `python` menjadi `py` di setiap perintah.
+### Uji cepat
 
-* **Tanda merah pada `tictactoe_c.c` di VS Code (`stdint.h` / `stdlib.h` not found)**: hanya peringatan IntelliSense ekstensi C/C++ karena compiler C belum terkonfigurasi di Windows. Tidak memengaruhi skrip Python; aman diabaikan atau dihapus sementara.
+```
+python -m training.train_ablation --regimes T3 T6 --episodes 100 --seeds 0 --quick --out-dir results_test/checkpoints
+python -m evaluation.evaluate_tournament --ckpt-dir results_test/checkpoints --regimes T3 T6 --opponents random mm1 --seeds 0 --openings 10 --out-csv results_test/summary.csv
+```
 
-* **Terminal terlihat diam saat training**: secara default log baru tercetak setiap `1.500` episode. Gunakan `--eval-every 500` untuk melihat progres lebih sering.
+### Pelatihan DQN penuh
 
-* **Model DQN tidak muncul di `play_game.py`**: pastikan file `*.npz` berada di `results/checkpoints/`, lalu klik tombol **Refresh**.
+```
+python -m training.train_ablation --regimes T1 T2 T3 T3+sym T3+ddqn T3+mm30 T4-sym T4-ddqn T4-mm30 T4 T5 T6 --seeds 0 1 2 --out-dir results_test/full
+```
 
-* **Opsional kompilasi C (jika MinGW/GCC terpasang)**:
+Satu model (15.000 episode) butuh sekitar 5–10 menit, tergantung komputer. Untuk mempercepat, jalankan beberapa rezim di terminal berbeda dengan `--out-dir` yang berbeda, supaya `train_summary.json` dan `learning_curves.csv` tidak saling menimpa.
 
-  * Semua OS: `python -m core.c_backend`
+**Perhatian:** tanpa `--out-dir`, hasil pelatihan menimpa model di `results/checkpoints/`.
+
+### Evaluasi
+
+| Perintah | Hasil di `results/tables/` | Bagian laporan |
+| --- | --- | --- |
+| `python -m evaluation.evaluate_tournament --regimes T1 T2 T3 T3+sym T3+ddqn T3+mm30 T4-sym T4-ddqn T4-mm30 T4 T5 T6` | `tournament_summary.csv` | Tabel 3.5, 3.6, 3.10–3.12, 3.14 |
+| `python -m evaluation.evaluate_blocking --regimes T3 T4 T4-mm30 T5 T6` | `table_3_13.csv` | Tabel 3.13 |
+| `python -m evaluation.benchmark_minimax` | `table_3_2.csv`, `table_3_7.csv`, `table_3_8.csv` | Tabel 3.2, 3.7, 3.8 |
+| `python -m training.qlearning_tabular` | `qlearning_summary.csv`, `qlearning_curve.csv`, `state_growth_6x6.csv` | Tabel 3.3, Gambar 3.2 |
+
+Catatan pelatihan untuk Tabel 3.4 dan 3.9 serta Gambar 3.3 ada di `results/checkpoints/train_summary.json` dan `learning_curves.csv`.
+
+Dengan seed yang sama, skor turnamen dapat diulang. Angka waktu berubah menurut komputer dan bebannya, jadi tutup aplikasi lain saat mengukur.
+
+## 6. Masalah umum
+
+- **`python` tidak dikenali:** ganti `python` dengan `py`.
+- **`ModuleNotFoundError: No module named 'core'`:** jalankan dari folder utama dengan `python -m`, misalnya `python -m training.train_ablation`, bukan `python training/train_ablation.py`.
+- **Muncul "Backend Minimax/taktis: Python (lambat ...)" atau peringatan versi library:** jalankan `python -m core.c_backend`.
+- **`gcc tidak ditemukan di PATH`:** pasang MinGW-w64 (misalnya lewat MSYS2) dan tambahkan folder `bin`-nya ke PATH, atau lanjutkan dengan versi Python.
+- **Kompilasi gagal dengan `ld returned 5 exit status`:** DLL sedang dipakai. Tutup `play_game.py` dan pelatihan yang berjalan, lalu coba lagi.
+- **Terminal diam saat pelatihan:** log muncul tiap 1.500 episode. Tambahkan `--eval-every 500` untuk lebih sering.
+- **Model tidak muncul di GUI:** pastikan file `.npz` ada di `results/checkpoints/`, lalu klik **Refresh**.
